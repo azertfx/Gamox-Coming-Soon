@@ -1,811 +1,322 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1.0, shrink-to-fit=no">
-  <link href="images/favicon.png" rel="icon" />
-  <title>Gamox</title>
-  <meta name="description" content="Gamox, Abderrahim Nabaoui unity game developer">
-  <meta name="author" content="game.gamox.online">
-
-  <!-- Web Fonts -->
-  <link rel='stylesheet' href='https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900'
-    type='text/css'>
-
-  <!-- Stylesheet
-============================== -->
-  <!-- Animate -->
-  <link rel="stylesheet" type="text/css" href="vendor/animate/animate.min.css" />
-  <!-- Bootstrap -->
-  <link rel="stylesheet" type="text/css" href="vendor/bootstrap/css/bootstrap.min.css" />
-  <!-- Font Awesome Icon -->
-  <link rel="stylesheet" type="text/css" href="vendor/font-awesome/css/all.min.css" />
-  <!-- Owl Carousel -->
-  <link rel="stylesheet" type="text/css" href="vendor/owl.carousel/assets/owl.carousel.min.css" />
-  <!-- Magnific Popup -->
-  <link rel="stylesheet" type="text/css" href="vendor/magnific-popup/magnific-popup.min.css" />
-  <!-- Custom Stylesheet -->
-  <link rel="stylesheet" type="text/css" href="css/stylesheet.css" />
-  <link rel="stylesheet" type="text/css" href="css/custom.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abderrahim Nabaoui · Game Engineer · AI-Assisted Game Development</title>
+  <meta name="description" content="Unity game engineer with 8+ years and 40+ released games. I build games with generative AI in the production loop: LLM agents, image-to-3D pipelines and procedural tools. Founder of Gamox.">
+  <meta property="og:title" content="Abderrahim Nabaoui · Game Engineer">
+  <meta property="og:description" content="40+ released games. Painterly 3D, physics co-op, mobile hits, and an AI-assisted pipeline that finds the fun faster.">
+  <meta property="og:image" content="https://game.gamox.online/images/projects/WaHassaaan/01_start.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
 </head>
+<body>
 
-<body data-bs-spy="scroll" data-bs-target=".navbar" data-bs-offset="70">
+<header class="nav" id="top">
+  <a class="brand" href="#top" aria-label="Home"><span class="brand-mark">AN</span><span class="brand-name">Abderrahim Nabaoui</span></a>
+  <nav class="nav-links" id="navLinks">
+    <a href="#work">Games</a>
+    <a href="#ai">AI workflow</a>
+    <a href="#archive">Archive</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+    <a class="btn btn-small" href="CV/Abderrahim-Nabaoui.pdf" download>Download CV</a>
+  </nav>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+</header>
 
-  <!-- Preloader -->
-  <div class="preloader">
-    <div class="lds-ellipsis">
-      <div></div>
-      <div></div>
-      <div></div>
-      <div></div>
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" style="background-image:url('images/projects/WaHassaaan/01_start.jpg')"></div>
+  <div class="hero-inner wrap">
+    <p class="eyebrow"><span class="dot"></span> Open to senior gameplay and GenAI game engineer roles · remote</p>
+    <h1>I build games with <em>generative AI</em> in the loop, and ship them.</h1>
+    <p class="lead">Unity game engineer with 8+ years and 40+ released games, from mobile hits to painterly 3D and physics co-op on PC. I connect LLM agents, image-to-3D models and procedural tools to Unity and Blender, so a tiny team can find the fun in days and polish it in weeks.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#work">See the games</a>
+      <a class="btn btn-ghost" href="#ai">How I work with AI</a>
     </div>
+    <ul class="stats">
+      <li><b>40+</b><span>games released</span></li>
+      <li><b>50K+</b><span>downloads on Squishlab</span></li>
+      <li><b>26</b><span>AI-generated 3D models made game-ready</span></li>
+      <li><b>4</b><span>platforms: Android, iOS, Web, PC</span></li>
+    </ul>
   </div>
-  <!-- Preloader End -->
+</section>
 
-  <!-- Document Wrapper   
-=============================== -->
-  <div id="main-wrapper">
-
-    <!-- Header -->
-    <header id="header" class="sticky-top">
-      <!-- Navbar -->
-      <nav
-        class="primary-menu navbar navbar-expand-none navbar-overlay navbar-overlay-dark bg-transparent border-bottom-0 text-5 fw-600">
-        <div class="container">
-          <!-- Logo -->
-          <a class="logo" href="index.html" title="Gamox"> <img style="max-width: 140px;" src="images/logo.png"
-              alt="Gamox" /> </a>
-          <!-- Logo End -->
-          <div class="text-3 ms-auto me-2"><span class="text-4 me-2"><i class="fas fa-phone"></i></span>(+212) 637 852
-            855</div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-            data-bs-target="#header-nav"><span></span><span></span><span></span></button>
-          <div id="header-nav" class="collapse navbar-collapse">
-            <div class="d-flex flex-column h-100 align-items-center justify-content-center">
-              <ul class="navbar-nav">
-                <li class="nav-item"><a class="nav-link smooth-scroll active" href="#home">Home</a></li>
-                <li class="nav-item"><a class="nav-link smooth-scroll" href="#about">About Me</a></li>
-                <li class="nav-item"><a class="nav-link smooth-scroll" href="#services">What I Do</a></li>
-                <li class="nav-item"><a class="nav-link smooth-scroll" href="#resume">Resume</a></li>
-                <li class="nav-item"><a class="nav-link smooth-scroll" href="#portfolio">Portfolio</a></li>
-                <li class="nav-item"><a class="nav-link smooth-scroll" href="#contact">Contact Me</a></li>
-              </ul>
-              <ul class="social-icons social-icons-light social-icons-lg social-icons-light d-inline-flex mt-4">
-                <li class="social-icons-twitter"><a data-bs-toggle="tooltip" href="https://twitter.com/azertfx"
-                    target="_blank" title="" data-bs-original-title="Twitter"><i class="fab fa-twitter"></i></a></li>
-                <li class="social-icons-facebook"><a data-bs-toggle="tooltip"
-                    href="https://www.linkedin.com/in/abderrahimnabaoui/" target="_blank" title=""
-                    data-bs-original-title="Linkedin"><i class="fab fa-linkedin"></i></a></li>
-                <li class="social-icons-instagram"><a data-bs-toggle="tooltip" href="https://www.behance.net/azertfx"
-                    target="_blank" title="" data-bs-original-title="Behance"><i class="fab fa-behance"></i></a></li>
-                <li class="social-icons-linkedin"><a data-bs-toggle="tooltip" href="https://github.com/azertfx"
-                    target="_blank" title="" data-bs-original-title="GitHub"><i class="fab fa-github"></i></a></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </nav>
-      <!-- Navbar End -->
-    </header>
-    <!-- Header End -->
-
-    <!-- Content
-  ============================================= -->
-    <div id="content" role="main">
-
-      <!-- Intro
-    ============================================= -->
-      <section id="home" class="bg-primary d-flex fullscreen position-relative py-5">
-        <div class="container my-auto py-4">
-          <div class="row">
-            <div class="col-lg-7 text-center text-lg-start align-self-center order-1 order-lg-0 wow fadeIn">
-              <h1 class="text-12 fw-300 mb-0 text-uppercase"><span class="fw-700">HI, I’M</span></br> Abderrahim Nabaoui
-              </h1>
-              <div class="typed-strings">
-                <p>Unity</p>
-                <p>Game</p>
-                <p>Developer</p>
-              </div>
-              <h2 class="text-21 fw-600 text-uppercase mb-0 ms-n1"><span class="typed"></span></h2>
-              <p class="text-5">Based in Agadir, Morocco.</p>
-              <a href="#portfolio" class="btn btn-dark rounded-0 smooth-scroll mt-3">View My Works</a><a href="#contact"
-                class="btn btn-link text-dark smooth-scroll mt-3">Contact Me<span class="text-4 ms-2"><i
-                    class="far fa-arrow-alt-circle-down"></i></span></a>
-            </div>
-            <div class="col-lg-5 text-center align-self-center mb-4 mb-lg-0 order-0 order-lg-1">
-              <div class="bg-light rounded-pill d-inline-block p-3 shadow-lg wow zoomIn"> <img
-                  class="img-fluid rounded-pill d-block" src="images/ProfileImage.jpg" title="I'm Abderrahim Nabaoui"
-                  alt=""></div>
-            </div>
-          </div>
-        </div>
-        <a href="#about" class="scroll-down-arrow text-dark smooth-scroll"><span class="animated"><i
-              class="fas fa-arrow-down"></i></span></a>
-      </section>
-      <!-- Intro end -->
-
-      <!-- About
-    ============================================= -->
-      <section id="about" class="section">
-        <div class="container">
-          <!-- Heading -->
-          <p class="text-center mb-2 wow fadeInUp"><span class="bg-primary text-dark px-2">About Me</span></p>
-          <h2 class="text-10 fw-600 text-center mb-5 wow fadeInUp">Know Me More</h2>
-          <!-- Heading end-->
-
-          <div class="row">
-            <div class="col-lg-8 text-center text-lg-start wow fadeInUp">
-              <h2 class="text-8 fw-400 mb-3">Hi, I'm <span
-                  class="fw-700 border-bottom border-3 border-primary">Abderrahim Nabaoui</span></h2>
-              <p class="text-5">a Unity 3D Game Developer with over 8 years of experience. I specialize in building hyper casual and hybrid games, with a proven ability to lead projects from concept to completion and collaborate effectively with cross-functional teams.</p>
-
-              <p class="text-5">In 2020, I founded Gamox to connect and collaborate with studios in the hyper casual space. I also worked with 9Tales to develop and release their NFT demo card game.</p>
-
-              <p class="text-5">Currently, I’m working as a freelance developer, creating engaging hyper casual and hybrid games, while also developing a desktop game inspired by Moroccan culture and identity.</p>
-            </div>
-            <div class="col-lg-4 mt-4 mt-lg-0 wow fadeInUp" data-wow-delay="0.2s">
-              <div class="featured-box style-4">
-                <div class="featured-box-icon text-25 fw-500 bg-primary rounded-circle"><span class="wow heartBeat"
-                    data-wow-delay="1.3s">08</span></div>
-                <h3 class="text-7 wow rubberBand" data-wow-delay="0.8s">Years of <span class="fw-700">Experience</span>
-                </h3>
-              </div>
-            </div>
-          </div>
-          <div class="row gy-3 mt-4">
-            <div class="col-6 col-lg-4 wow fadeInUp">
-              <p class="text-muted fw-500 mb-0">Name:</p>
-              <p class="text-4 text-dark fw-600 mb-0">Abderrahim Nabaoui</p>
-            </div>
-            <div class="col-6 col-lg-4 wow fadeInUp" data-wow-delay="0.4s">
-              <p class="text-muted fw-500 mb-0">From:</p>
-              <p class="text-4 text-dark fw-600 mb-0">Agadir, Morocco</p>
-            </div>
-            <div class="col-12 col-lg-4 wow fadeInUp" data-wow-delay="0.2s">
-              <p class="text-muted fw-500 mb-0">Email:</p>
-              <p class="text-4 fw-600 mb-0">nabaoui.abderrahim@gmail.com</p>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- About end -->
-
-      <!-- Services
-    ============================================= -->
-      <section id="services" class="section bg-light">
-        <div class="container">
-          <!-- Heading -->
-          <p class=" text-center mb-2 wow fadeInUp"><span class="bg-primary text-dark px-2">What I Do?</span></p>
-          <h2 class="text-10 fw-600 text-center mb-5 wow fadeInUp">How I can help your next project</h2>
-          <!-- Heading end-->
-
-          <div class="row gy-5 mt-5">
-            <div class="col-sm-6 col-lg-4 wow fadeInUp">
-              <div class="featured-box text-center px-md-4">
-                <div class="featured-box-icon text-primary text-13"> <i class="fas fa-code"></i> </div>
-                <h3 class="text-6 fw-600 mb-3">C# Scripts</h3>
-                <p class="text-muted mb-0">Create the sturcture of the whole game, using the must popular patterns, with
-                  clean code, reused, comments, dynamic, and easy to use functions.</p>
-              </div>
-            </div>
-            <div class="col-sm-6 col-lg-4 wow fadeInUp">
-              <div class="featured-box text-center px-md-4">
-                <div class="featured-box-icon text-primary text-13"> <i class="fas fa-code-branch"></i></div>
-                <h3 class="text-6 fw-600 mb-3">Git</h3>
-                <p class="text-muted mb-0">Familiar with Git commands, working in a team, and Agile methodology.</p>
-              </div>
-            </div>
-            <div class="col-sm-6 col-lg-4 wow fadeInUp">
-              <div class="featured-box text-center px-md-4">
-                <div class="featured-box-icon text-primary text-13"> <i class="fas fa-gamepad"></i></div>
-                <h3 class="text-6 fw-600 mb-3">Full Game</h3>
-                <p class="text-muted mb-0">Make a full simple game from scratch, and export it for Android/IOS/Web, and
-                  design the full game flow based on the game document.</p>
-              </div>
-            </div>
-            <div class="col-sm-6 col-lg-4 wow fadeInUp">
-              <div class="featured-box text-center px-md-4">
-                <div class="featured-box-icon text-primary text-13"> <i class="fas fa-cubes"></i> </div>
-                <h3 class="text-6 fw-600 mb-3">3D Models</h3>
-                <p class="text-muted mb-0">Use Blender to edit and make a simple 3d blender shape to be ready and
-                  optimized to use in Unity.</p>
-              </div>
-            </div>
-            <div class="col-sm-6 col-lg-4 wow fadeInUp">
-              <div class="featured-box text-center px-md-4">
-                <div class="featured-box-icon text-primary text-13"> <i class="fas fa-palette"></i> </div>
-                <h3 class="text-6 fw-600 mb-3">2D Arts</h3>
-                <p class="text-muted mb-0">Create simple 2D arts, textures, and make it optimized, not expensive for
-                  Unity.</p>
-              </div>
-            </div>
-            <div class="col-sm-6 col-lg-4 wow fadeInUp">
-              <div class="featured-box text-center px-md-4">
-                <div class="featured-box-icon text-primary text-13"> <i class="fas fa-bolt"></i> </div>
-                <h3 class="text-6 fw-600 mb-3">Game Effects</h3>
-                <p class="text-muted mb-0">Make and edit ready VFX/Particles and make it fit the game style.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- Services end -->
-
-      <!-- Resume
-    ============================================= -->
-      <section id="resume" class="section">
-        <div class="container">
-          <!-- Heading -->
-          <p class=" text-center mb-2 wow fadeInUp"><span class="bg-primary text-dark px-2">Resume</span></p>
-          <h2 class="text-10 fw-600 text-center mb-5 wow fadeInUp">A summary of My Resume</h2>
-          <!-- Heading end-->
-
-          <div class="row g-5 mt-5">
-            <!-- My Experience -->
-            <div class="col-lg-6 wow fadeInUp">
-              <h2 class="text-7 fw-600 mb-4 pb-2">My Experience</h2>
-              <div class="border-start border-2 border-primary ps-3">
-                <h3 class="text-5">Freelance Unity Game Developer</h3>
-                <p class="mb-2"><a class="link-dark">Auto-Entrepreneur</a>
-                  / Jan 2023 - Present (Morocco)</p>
-                <p class="text-muted">- Collaborated with clients to ensure game design met their requirements,
-                  achieving a 90% project success rate.</p>
-                <p class="text-muted">- Enhance game performance and user engagement by up to 40%.</p>
-                <p class="text-muted">- Developed and released more than 30 hyper-casual games.</p>
-                <hr class="my-4">
-                <h3 class="text-5">Unity Game Developer</h3>
-                <p class="mb-2"><a class="link-dark" href="https://9tales.io" rel="nofollow" target="_blank">9tales</a>
-                  / Mar 2021 - Dec 2022 (France)</p>
-                <p class="text-muted">- Developed a demo NFT card game, transforming 100% of design specifications into
-                  a functional game.</p>
-                <p class="text-muted">- Enhanced game performance, leading to a 30% increase in player retention.</p>
-                <p class="text-muted">- Implemented 3D models and visual effects, enhancing game aesthetics by 60%.</p>
-                <hr class="my-4">
-                <h3 class="text-5">CEO and Unity Game Developer</h3>
-                <p class="mb-2"><a class="link-dark" href="https://game.gamox.online/" target="_blank">Gamox</a> / Dec
-                  2020 - Sep
-                  2022 (Morocco)
-                </p>
-                <p class="text-muted">- Led the development and release of 10 hyper-casual mobile games.</p>
-                <p class="text-muted">- Collaborate with 4 hyper-casual publisher studios, creating a game prototype to
-                  test it for achieving a hit game.</p>
-                <hr class="my-4">
-                <h3 class="text-5">1337 School Projects</h3>
-                <p class="mb-2"><a class="link-dark" href="https://1337.ma" target="_blank">1337 Coding School</a> /
-                  2018 - 2022</p>
-                <p class="text-muted">- Make a small ray tracing rendering engine with C language, supporting mirror
-                  effect, transparency, texture application and more.</p>
-                <p class="text-muted">- Recreate <a class="link-dark"
-                    href="https://play.google.com/store/apps/details?id=com.triadastudio.shadowmatic&hl=en&gl=US"
-                    target="_blank">Shadowmatic</a> full game from scratch in unity 3D.</p>
-                <hr class="my-4">
-              </div>
-            </div>
-            <!-- My Education -->
-            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.2s">
-              <h2 class="text-7 fw-600 mb-4 pb-2">My Education</h2>
-              <div class="border-start border-2 border-primary ps-3">
-                <h3 class="text-5">Information Technology Architect</h3>
-                <p class="mb-2"><a class="link-dark" href="https://1337.ma" target="_blank">1337 Coding School</a> /
-                  Sep 2018 - Oct 2021</p>
-                <p class="text-muted">Studying computer graphic, and make a small ray tracing rendering engine with C
-                  language, and small other games with unity.</p>
-                <hr class="my-4">
-                <h3 class="text-5">Associate Degree in web Development and Multimedia</h3>
-                <p class="mb-2"><a class="link-dark" href="https://www.ewa.ma" rel="nofollow" target="_blank">EWA School
-                    Agadir</a> / Oct 2013 - Oct 2015</p>
-                <p class="text-muted">Learning the basics of algorithms and problem solving, make websites with HTML/CSS
-                  and backend with php.</p>
-                <hr class="my-4">
-                <h3 class="text-5">University Physics Major</h3>
-                <p class="mb-2"><a class="link-dark" href="https://www.uiz.ac.ma" rel="nofollow" target="_blank">Science
-                    Faculty IBN ZOHR (FSA)</a> / 2011 - 2013</p>
-                <p class="text-muted">Two Years in Faculty Option Physics.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- My Skills -->
-          <h2 class="text-7 fw-600 mb-4 pb-2 mt-5 wow fadeInUp">My Skills</h2>
-          <div class="mt-5 wow fadeInUp">
-            <span class="btn btn-outline-dark shadow-none rounded-0 skills">Unity 3D</span>
-            <span class="btn btn-outline-dark shadow-none rounded-0 skills">C#</span>
-            <span class="btn btn-outline-dark shadow-none rounded-0 skills">Git</span>
-            <span class="btn btn-outline-dark shadow-none rounded-0 skills">Blender</span>
-            <span class="btn btn-outline-dark shadow-none rounded-0 skills">Photoshop</span>
-            <span class="btn btn-outline-dark shadow-none rounded-0 skills">Game Design</span>
-            <span class="btn btn-outline-dark shadow-none rounded-0 skills">Problem Solving</span>
-            <span class="btn btn-outline-dark shadow-none rounded-0 skills">Team Collaboration</span>
-          </div>
-          <p class="text-center mt-5 wow fadeInUp"><a href="CV/Abderrahim-Nabaoui.pdf"
-              class="btn btn-outline-dark shadow-none rounded-0 cvBtn" download="Abderrahim-Nabaoui">Download CV</a></p>
-        </div>
-      </section>
-      <!-- Resume end -->
-
-      <!-- Portfolio
-    ============================================= -->
-      <section id="portfolio" class="section bg-light">
-        <div class="container">
-          <!-- Heading -->
-          <p class=" text-center mb-2 wow fadeInUp"><span class="bg-primary text-dark px-2">Portfolio</span></p>
-          <h2 class="text-10 fw-600 text-center mb-5 wow fadeInUp">Some of my most recent projects</h2>
-          <!-- Heading end-->
-          <div class="portfolio wow fadeInUp">
-            <div class="row g-4 mt-3 portfolio-filter">
-              <div class="col-sm-6 col-lg-4 detailed" data-wow-delay="0.0s">
-                <div class="portfolio-box">
-                  <div class="portfolio-img"> <img class="img-fluid d-block" src="images/projects/9tales/9tales.jpg"
-                      alt="">
-                    <div class="portfolio-overlay"> <a class="popup-ajax stretched-link" href="ajax/9tales.html"></a>
-                      <div class="portfolio-overlay-details">
-                        <p class="text-primary text-8"><i class="far fa-plus-square"></i></p>
-                        <h5 class="text-white text-5">9tales NFT Card</h5>
-                        <span class="text-light">2022</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-sm-6 col-lg-4 detailed" data-wow-delay="0.2s">
-                <div class="portfolio-box">
-                  <div class="portfolio-img"> <img class="img-fluid d-block"
-                      src="images/projects/InTheShadow/InTheShadow.jpg" alt="">
-                    <div class="portfolio-overlay"> <a class="popup-ajax stretched-link"
-                        href="ajax/InTheShadow.html"></a>
-                      <div class="portfolio-overlay-details">
-                        <p class="text-primary text-8"><i class="far fa-plus-square"></i></p>
-                        <h5 class="text-white text-5">In The Shadow</h5>
-                        <span class="text-light">2021</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-sm-6 col-lg-4 detailed" data-wow-delay="0.4s">
-                <div class="portfolio-box">
-                  <div class="portfolio-img"> <img class="img-fluid d-block"
-                      src="images/projects/BrainMaster3D/BrainMaster3D.jpg" alt="">
-                    <div class="portfolio-overlay"> <a class="popup-ajax stretched-link"
-                        href="ajax/BrainMaster3D.html"></a>
-                      <div class="portfolio-overlay-details">
-                        <p class="text-primary text-8"><i class="far fa-plus-square"></i></p>
-                        <h5 class="text-white text-5">Brain Master 3D</h5>
-                        <span class="text-light">2021</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-sm-6 col-lg-4 detailed" data-wow-delay="0.6s">
-                <div class="portfolio-box">
-                  <div class="portfolio-img"> <img class="img-fluid d-block"
-                      src="images/projects/StackCrowdsRunning3D/StackCrowdsRunning3D.jpg" alt="">
-                    <div class="portfolio-overlay"> <a class="popup-ajax stretched-link"
-                        href="ajax/StackCrowdsRunning3D.html"></a>
-                      <div class="portfolio-overlay-details">
-                        <p class="text-primary text-8"><i class="far fa-plus-square"></i></p>
-                        <h5 class="text-white text-5">Stack Crowds Running 3D</h5>
-                        <span class="text-light">2021</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-sm-6 col-lg-4 detailed" data-wow-delay="0.8s">
-                <div class="portfolio-box">
-                  <div class="portfolio-img"> <img class="img-fluid d-block"
-                      src="images/projects/SmartRun3D/SmartRun3D.jpg" alt="">
-                    <div class="portfolio-overlay"> <a class="popup-ajax stretched-link"
-                        href="ajax/SmartRun3D.html"></a>
-                      <div class="portfolio-overlay-details">
-                        <p class="text-primary text-8"><i class="far fa-plus-square"></i></p>
-                        <h5 class="text-white text-5">Smart Run 3D</h5>
-                        <span class="text-light">2021</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-sm-6 col-lg-4 detailed" data-wow-delay="0.8s">
-                <div class="portfolio-box">
-                  <div class="portfolio-img"> <img class="img-fluid d-block"
-                      src="images/projects/YouCanNot/YouCanNot.jpg" alt="">
-                    <div class="portfolio-overlay"> <a class="popup-ajax stretched-link" href="ajax/YouCanNot.html"></a>
-                      <div class="portfolio-overlay-details">
-                        <p class="text-primary text-8"><i class="far fa-plus-square"></i></p>
-                        <h5 class="text-white text-5">You Can Not</h5>
-                        <span class="text-light">2021</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-sm-6 col-lg-4 detailed" data-wow-delay="0.8s">
-                <div class="portfolio-box">
-                  <div class="portfolio-img"> <img class="img-fluid d-block"
-                      src="images/projects/FourHousesEscape/FourHousesEscape.jpg" alt="">
-                    <div class="portfolio-overlay"> <a class="popup-ajax stretched-link"
-                        href="ajax/FourHousesEscape.html"></a>
-                      <div class="portfolio-overlay-details">
-                        <p class="text-primary text-8"><i class="far fa-plus-square"></i></p>
-                        <h5 class="text-white text-5">Four Houses Escape</h5>
-                        <span class="text-light">2024</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-sm-6 col-lg-4 detailed" data-wow-delay="0.8s">
-                <div class="portfolio-box">
-                  <div class="portfolio-img"> <img class="img-fluid d-block"
-                      src="images/projects/SoloLevelling/SoloLevelling.jpg" alt="">
-                    <div class="portfolio-overlay"> <a class="popup-ajax stretched-link"
-                        href="ajax/SoloLevelling.html"></a>
-                      <div class="portfolio-overlay-details">
-                        <p class="text-primary text-8"><i class="far fa-plus-square"></i></p>
-                        <h5 class="text-white text-5">Solo Levelling</h5>
-                        <span class="text-light">2024</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-sm-6 col-lg-4 detailed" data-wow-delay="0.8s">
-                <div class="portfolio-box">
-                  <div class="portfolio-img"> <img class="img-fluid d-block"
-                      src="images/projects/SaveColorsCarnival/SaveColorsCarnival.jpg" alt="">
-                    <div class="portfolio-overlay"> <a class="popup-ajax stretched-link"
-                        href="ajax/SaveColorsCarnival.html"></a>
-                      <div class="portfolio-overlay-details">
-                        <p class="text-primary text-8"><i class="far fa-plus-square"></i></p>
-                        <h5 class="text-white text-5">Save Colors Carnival</h5>
-                        <span class="text-light">2024</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-sm-6 col-lg-4 detailed" data-wow-delay="0.8s">
-                <div class="portfolio-box">
-                  <div class="portfolio-img"> <img class="img-fluid d-block"
-                      src="images/projects/GrannyAttack/GrannyAttack.jpg" alt="">
-                    <div class="portfolio-overlay"> <a class="popup-ajax stretched-link"
-                        href="ajax/GrannyAttack.html"></a>
-                      <div class="portfolio-overlay-details">
-                        <p class="text-primary text-8"><i class="far fa-plus-square"></i></p>
-                        <h5 class="text-white text-5">Granny Attack</h5>
-                        <span class="text-light">2024</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-sm-6 col-lg-4 detailed" data-wow-delay="0.8s">
-                <div class="portfolio-box">
-                  <div class="portfolio-img"> <img class="img-fluid d-block"
-                      src="images/projects/PrincessHorror/PrincessHorror.jpg" alt="">
-                    <div class="portfolio-overlay"> <a class="popup-ajax stretched-link"
-                        href="ajax/PrincessHorror.html"></a>
-                      <div class="portfolio-overlay-details">
-                        <p class="text-primary text-8"><i class="far fa-plus-square"></i></p>
-                        <h5 class="text-white text-5">Princess Horror</h5>
-                        <span class="text-light">2024</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-sm-6 col-lg-4 detailed" data-wow-delay="0.8s">
-                <div class="portfolio-box">
-                  <div class="portfolio-img"> <img class="img-fluid d-block"
-                      src="images/projects/ChochoTrain/ChochoTrain.jpg" alt="">
-                    <div class="portfolio-overlay"> <a class="popup-ajax stretched-link"
-                        href="ajax/ChochoTrain.html"></a>
-                      <div class="portfolio-overlay-details">
-                        <p class="text-primary text-8"><i class="far fa-plus-square"></i></p>
-                        <h5 class="text-white text-5">Chocho Train</h5>
-                        <span class="text-light">2024</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-sm-6 col-lg-4 detailed" data-wow-delay="0.8s">
-                <div class="portfolio-box">
-                  <div class="portfolio-img"> <img class="img-fluid d-block"
-                      src="images/projects/SkibidiVideo/SkibidiVideo.jpg" alt="">
-                    <div class="portfolio-overlay"> <a class="popup-ajax stretched-link"
-                        href="ajax/SkibidiVideo.html"></a>
-                      <div class="portfolio-overlay-details">
-                        <p class="text-primary text-8"><i class="far fa-plus-square"></i></p>
-                        <h5 class="text-white text-5">Skibidi Video</h5>
-                        <span class="text-light">2024</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-sm-6 col-lg-4 detailed" data-wow-delay="0.8s">
-                <div class="portfolio-box">
-                  <div class="portfolio-img"> <img class="img-fluid d-block"
-                      src="images/projects/MixMonster/MixMonster.jpg" alt="">
-                    <div class="portfolio-overlay"> <a class="popup-ajax stretched-link"
-                        href="ajax/MixMonster.html"></a>
-                      <div class="portfolio-overlay-details">
-                        <p class="text-primary text-8"><i class="far fa-plus-square"></i></p>
-                        <h5 class="text-white text-5">Mix Monster</h5>
-                        <span class="text-light">2024</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-sm-6 col-lg-4 detailed" data-wow-delay="0.8s">
-                <div class="portfolio-box">
-                  <div class="portfolio-img"> <img class="img-fluid d-block"
-                      src="images/projects/OnePunshMan/OnePunshMan.jpg" alt="">
-                    <div class="portfolio-overlay"> <a class="popup-ajax stretched-link"
-                        href="ajax/OnePunshMan.html"></a>
-                      <div class="portfolio-overlay-details">
-                        <p class="text-primary text-8"><i class="far fa-plus-square"></i></p>
-                        <h5 class="text-white text-5">One Punsh Man</h5>
-                        <span class="text-light">2023</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-sm-6 col-lg-4 detailed" data-wow-delay="0.8s">
-                <div class="portfolio-box">
-                  <div class="portfolio-img"> <img class="img-fluid d-block"
-                      src="images/projects/MeatlyGame/MeatlyGame.jpg" alt="">
-                    <div class="portfolio-overlay"> <a class="popup-ajax stretched-link"
-                        href="ajax/MeatlyGame.html"></a>
-                      <div class="portfolio-overlay-details">
-                        <p class="text-primary text-8"><i class="far fa-plus-square"></i></p>
-                        <h5 class="text-white text-5">Meatly Game</h5>
-                        <span class="text-light">2023</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-sm-6 col-lg-4 detailed" data-wow-delay="0.8s">
-                <div class="portfolio-box">
-                  <div class="portfolio-img"> <img class="img-fluid d-block"
-                      src="images/projects/TiktokGame/TiktokGame.jpg" alt="">
-                    <div class="portfolio-overlay"> <a class="popup-ajax stretched-link"
-                        href="ajax/TiktokGame.html"></a>
-                      <div class="portfolio-overlay-details">
-                        <p class="text-primary text-8"><i class="far fa-plus-square"></i></p>
-                        <h5 class="text-white text-5">Tiktok Game</h5>
-                        <span class="text-light">2023</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-sm-6 col-lg-4 detailed" data-wow-delay="0.8s">
-                <div class="portfolio-box">
-                  <div class="portfolio-img"> <img class="img-fluid d-block"
-                      src="images/projects/PizzaTowerDefense/PizzaTowerDefense.jpg" alt="">
-                    <div class="portfolio-overlay"> <a class="popup-ajax stretched-link"
-                        href="ajax/PizzaTowerDefense.html"></a>
-                      <div class="portfolio-overlay-details">
-                        <p class="text-primary text-8"><i class="far fa-plus-square"></i></p>
-                        <h5 class="text-white text-5">Pizza Tower Defense</h5>
-                        <span class="text-light">2023</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-sm-6 col-lg-4 detailed" data-wow-delay="0.8s">
-                <div class="portfolio-box">
-                  <div class="portfolio-img"> <img class="img-fluid d-block"
-                      src="images/projects/SortBirds/SortBirds.jpg" alt="">
-                    <div class="portfolio-overlay"> <a class="popup-ajax stretched-link" href="ajax/SortBirds.html"></a>
-                      <div class="portfolio-overlay-details">
-                        <p class="text-primary text-8"><i class="far fa-plus-square"></i></p>
-                        <h5 class="text-white text-5">Sort Birds</h5>
-                        <span class="text-light">2023</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-sm-6 col-lg-4 detailed" data-wow-delay="0.8s">
-                <div class="portfolio-box">
-                  <div class="portfolio-img"> <img class="img-fluid d-block"
-                      src="images/projects/skibidiPizza/skibidiPizza.jpg" alt="">
-                    <div class="portfolio-overlay"> <a class="popup-ajax stretched-link"
-                        href="ajax/skibidiPizza.html"></a>
-                      <div class="portfolio-overlay-details">
-                        <p class="text-primary text-8"><i class="far fa-plus-square"></i></p>
-                        <h5 class="text-white text-5">skibidi Pizza</h5>
-                        <span class="text-light">2023</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-sm-6 col-lg-4 detailed" data-wow-delay="0.8s">
-                <div class="portfolio-box">
-                  <div class="portfolio-img"> <img class="img-fluid d-block" src="images/projects/Bigozan/Bigozan.jpg"
-                      alt="">
-                    <div class="portfolio-overlay"> <a class="popup-ajax stretched-link" href="ajax/Bigozan.html"></a>
-                      <div class="portfolio-overlay-details">
-                        <p class="text-primary text-8"><i class="far fa-plus-square"></i></p>
-                        <h5 class="text-white text-5">Bigozan</h5>
-                        <span class="text-light">2023</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-sm-6 col-lg-4 detailed" data-wow-delay="0.8s">
-                <div class="portfolio-box">
-                  <div class="portfolio-img"> <img class="img-fluid d-block"
-                      src="images/projects/Bananacat/Bananacat.jpg" alt="">
-                    <div class="portfolio-overlay"> <a class="popup-ajax stretched-link" href="ajax/Bananacat.html"></a>
-                      <div class="portfolio-overlay-details">
-                        <p class="text-primary text-8"><i class="far fa-plus-square"></i></p>
-                        <h5 class="text-white text-5">Banana cat</h5>
-                        <span class="text-light">2023</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-sm-6 col-lg-4 detailed" data-wow-delay="0.8s">
-                <div class="portfolio-box">
-                  <div class="portfolio-img"> <img class="img-fluid d-block" src="images/projects/CarDrift/CarDrift.jpg"
-                      alt="">
-                    <div class="portfolio-overlay"> <a class="popup-ajax stretched-link" href="ajax/CarDrift.html"></a>
-                      <div class="portfolio-overlay-details">
-                        <p class="text-primary text-8"><i class="far fa-plus-square"></i></p>
-                        <h5 class="text-white text-5">Car Drift</h5>
-                        <span class="text-light">2023</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-sm-6 col-lg-4 detailed" data-wow-delay="0.8s">
-                <div class="portfolio-box">
-                  <div class="portfolio-img"> <img class="img-fluid d-block" src="images/projects/Coloring/Coloring.jpg"
-                      alt="">
-                    <div class="portfolio-overlay"> <a class="popup-ajax stretched-link" href="ajax/Coloring.html"></a>
-                      <div class="portfolio-overlay-details">
-                        <p class="text-primary text-8"><i class="far fa-plus-square"></i></p>
-                        <h5 class="text-white text-5">Coloring</h5>
-                        <span class="text-light">2023</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-sm-6 col-lg-4 detailed" data-wow-delay="0.8s">
-                <div class="portfolio-box">
-                  <div class="portfolio-img"> <img class="img-fluid d-block" src="images/projects/Kalbon/Kalbon.jpg"
-                      alt="">
-                    <div class="portfolio-overlay"> <a class="popup-ajax stretched-link" href="ajax/Kalbon.html"></a>
-                      <div class="portfolio-overlay-details">
-                        <p class="text-primary text-8"><i class="far fa-plus-square"></i></p>
-                        <h5 class="text-white text-5">Kalbon</h5>
-                        <span class="text-light">2023</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-sm-6 col-lg-4 detailed" data-wow-delay="0.8s">
-                <div class="portfolio-box">
-                  <div class="portfolio-img"> <img class="img-fluid d-block"
-                      src="images/projects/MotorcycleRace/MotorcycleRace.jpg" alt="">
-                    <div class="portfolio-overlay"> <a class="popup-ajax stretched-link"
-                        href="ajax/MotorcycleRace.html"></a>
-                      <div class="portfolio-overlay-details">
-                        <p class="text-primary text-8"><i class="far fa-plus-square"></i></p>
-                        <h5 class="text-white text-5">Motorcycle Race</h5>
-                        <span class="text-light">2023</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- Portfolio end -->
-
-      <!-- Contact Me
-    ============================================= -->
-      <section id="contact" class="section bg-primary">
-        <div class="container mFooter">
-          <div class="row text-center text-lg-start wow fadeInUp">
-            <h2 class="text-10 text-center fw-600 mb-5">Let's get in touch</h2>
-            <div class="col-lg-4">
-              <h3 class="text-5 fw-600">Living In:</h3>
-              <address class="text-4">Agadir, Morocco.</address>
-            </div>
-            <div class="col-lg-4">
-              <h3 class="text-5 fw-600">Call:</h3>
-              <p class="text-4">(+212) 637 852 855</p>
-            </div>
-            <div class="col-lg-4">
-              <h3 class="text-5 fw-600">Email:</h3>
-              <p class="text-4">nabaoui.abderrahim@gmail.com</p>
-            </div>
-            <div class="text-center col-lg-12">
-              <ul class="social-icons social-icons-lg justify-content-center mt-5">
-                <li class="social-icons-twitter"><a data-bs-toggle="tooltip" href="https://twitter.com/azertfx"
-                    target="_blank" title="" data-bs-original-title="Twitter"><i class="fab fa-twitter"></i></a></li>
-                <li class="social-icons-instagram"><a data-bs-toggle="tooltip"
-                    href="https://www.linkedin.com/in/abderrahimnabaoui/" target="_blank" title=""
-                    data-bs-original-title="Linkedin"><i class="fab fa-linkedin"></i></a></li>
-                <li class="social-icons-github"><a data-bs-toggle="tooltip" href="https://www.behance.net/azertfx"
-                    target="_blank" title="" data-bs-original-title="Behance"><i class="fab fa-behance"></i></a></li>
-                <li class="social-icons-github"><a data-bs-toggle="tooltip" href="https://github.com/azertfx"
-                    target="_blank" title="" data-bs-original-title="GitHub"><i class="fab fa-github"></i></a></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- Contact Me end -->
-
+<!-- FEATURED -->
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Featured games</p>
+      <h2>Current work</h2>
+      <p class="section-lead">Two original PC games in development at my studio Gamox, and the mobile and web games I publish under ZazGames.</p>
     </div>
-    <!-- Content end -->
 
-    <!-- Footer
-  ============================================= -->
-    <footer id="footer" class="section bg-dark text-white">
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-6 text-center text-lg-start wow fadeInUp">
-            <p class="mb-2 mb-lg-0">Copyright © 2022 Gamox. All Rights Reserved.</p>
-          </div>
+    <!-- WaHassaaan -->
+    <article class="feature reveal">
+      <div class="feature-media gallery" data-gallery>
+        <div class="gallery-main"><img src="images/projects/WaHassaaan/01_start.jpg" alt="WaHassaaan: the hero arrives below the painted ramparts of Agadir Oufella"></div>
+        <div class="gallery-thumbs">
+          <button class="active" data-src="images/projects/WaHassaaan/01_start.jpg" data-alt="Arrival below Agadir Oufella"><img src="images/projects/WaHassaaan/01_start.jpg" alt=""></button>
+          <button data-src="images/projects/WaHassaaan/31_tree_from_start.jpg" data-alt="The Mother Argan, a giant dream tree climbed in the second half"><img src="images/projects/WaHassaaan/31_tree_from_start.jpg" alt=""></button>
+          <button data-src="images/projects/WaHassaaan/leaf_bounce.jpg" data-alt="Leaf cubes that give like a bed when landed on"><img src="images/projects/WaHassaaan/leaf_bounce.jpg" alt=""></button>
+          <button data-src="images/projects/WaHassaaan/step_blooms_run.jpg" data-alt="Paint blooms under every footstep, the hero's burnous trailing"><img src="images/projects/WaHassaaan/step_blooms_run.jpg" alt=""></button>
+          <button data-src="images/projects/WaHassaaan/16_argan_goats.jpg" data-alt="The argan grove, built from square leaf blocks on forked stems"><img src="images/projects/WaHassaaan/16_argan_goats.jpg" alt=""></button>
+          <button data-src="images/projects/WaHassaaan/12_kasbah.jpg" data-alt="The kasbah and the old summit"><img src="images/projects/WaHassaaan/12_kasbah.jpg" alt=""></button>
         </div>
       </div>
-    </footer>
-    <!-- Footer end -->
+      <div class="feature-body">
+        <div class="feature-meta"><span class="pill pill-live">In development</span><span>Unity 6 · URP · PC · 2026</span></div>
+        <h3>WaHassaaan</h3>
+        <p class="feature-tag">A painterly 3D climbing game: one continuous climb through Morocco's 12 regions, painted like watercolour.</p>
+        <ul class="ticks">
+          <li><b>AI-assisted production.</b> Claude Code agents connected to Unity and Blender through MCP write C#, run batch builds, capture screenshots and run play-mode smoke tests. I set the design and review every change.</li>
+          <li><b>Generative art pipeline.</b> My generated images become 3D models. Blender Python scripts re-orient, decimate and repaint them: 26 models went from 3.08M triangles to about 105K.</li>
+          <li><b>Level as code.</b> C# editor builders generate the whole 260 m stage, so a design change is a rebuild, not an afternoon of hand edits.</li>
+          <li><b>Rendering.</b> 8 custom HLSL shaders: surface wash, sky, volumetric atmosphere, water, sun shafts and a watercolour post-process.</li>
+          <li><b>Feel.</b> Every edge can be grabbed, plus a glide, a Verlet cape, a goat companion for puzzles that take two, and name tags in Arabic, Tamazight, French and English.</li>
+        </ul>
+        <div class="chips"><span>C#</span><span>HLSL</span><span>Blender Python</span><span>Claude Code</span><span>MCP</span><span>Image-to-3D</span><span>Procedural tools</span></div>
+      </div>
+    </article>
 
+    <!-- Wire We Go -->
+    <article class="feature feature-flip reveal">
+      <div class="feature-media">
+        <div class="video-frame">
+          <video controls preload="none" playsinline poster="https://www.gamox.ma/assets/game/shots/forest-crew.webp">
+            <source src="https://www.gamox.ma/assets/game/video/wire-we-go-environment-reveal-720p.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="shot-row">
+          <img loading="lazy" src="https://www.gamox.ma/assets/game/shots/xray-shock.webp" alt="Wire We Go: the shock when the ring touches the wire">
+          <img loading="lazy" src="https://www.gamox.ma/assets/game/shots/wrecking-balls.webp" alt="Wire We Go: wrecking balls over the logging road">
+          <img loading="lazy" src="https://www.gamox.ma/assets/game/shots/overseer.webp" alt="Wire We Go: the robot overseer on its throne">
+        </div>
+      </div>
+      <div class="feature-body">
+        <div class="feature-meta"><span class="pill pill-live">In development</span><span>Unity 6 · Netcode for GameObjects · PC · 2026</span></div>
+        <h3>Wire We Go</h3>
+        <p class="feature-tag">Two humans, one robot overseer, one live wire. A physics co-op game for one or two players.</p>
+        <ul class="ticks">
+          <li><b>Physics you steer together.</b> Both players push one cart, the difference between their pushes steers it, and each raises or lowers their side of the ring through the bends.</li>
+          <li><b>Rules the game enforces.</b> About a second on the wire heats the ring, then the current shocks both players. Stop moving and the overseer warns you once, then uses the whip.</li>
+          <li><b>Online and LAN co-op</b> with Netcode for GameObjects, and a seven-stage route whose stage joins are the checkpoints.</li>
+          <li><b>Character editor</b> with body-shape sliders and wobble physics, scavenged gear, and paint applied onto outfits and faces.</li>
+        </ul>
+        <div class="chips"><span>Multiplayer</span><span>Physics</span><span>AI behaviour</span><span>Trailer</span><span>Website</span></div>
+        <a class="link-arrow" href="https://www.gamox.ma" target="_blank" rel="noopener">gamox.ma</a>
+      </div>
+    </article>
+
+    <!-- Squishlab / ZazGames -->
+    <article class="feature reveal">
+      <div class="feature-media">
+        <div class="phones">
+          <img data-retry src="https://play-lh.googleusercontent.com/9gzdRwLUndZRoWDWrxDHGtCrkRhxS67lxLqTFUedP81Qz-rGatuUDvh2bQ9IcF5JqK9pUFwLnBsPmOyI5v4quA=w540" alt="Squishlab screenshot">
+          <img data-retry src="https://play-lh.googleusercontent.com/IM1Crc89I2ZYZgaq2V8C1rLZgJsBKqJs664SHAe_s9Qo1Tee79v6tc2A-dFBYRHyFlEBGf66R2CjEWJ9MsWJlw=w540" alt="Squishlab screenshot">
+          <img data-retry src="https://play-lh.googleusercontent.com/cEQgGqVdtxMEGZM4QwtpG8Gf_5rXCRw3TbOxe1OI8Hjzw6gkHoZAaKOwpmXPCzrIgI63vQonyMT-k2ngHYwElcc=w540" alt="Squishlab screenshot">
+        </div>
+      </div>
+      <div class="feature-body">
+        <div class="feature-meta"><span class="pill">Live</span><span>Unity · Android · iOS · HTML5</span></div>
+        <h3>Squishlab and ZazGames</h3>
+        <p class="feature-tag">A mobile hit, its follow-up, and the browser games I publish.</p>
+        <ul class="ticks">
+          <li><b>Squishlab: Butter Squishy</b>, 50K+ downloads on Google Play. A soft-body ASMR squishy toy and virtual pet, with ads and in-app purchases.</li>
+          <li><b>Butter Squishy World</b> (5 games in one), <b>0 Plan: Spy Zombie Survivor</b>, <b>Advent Calendar Unboxing</b> and an all-in-one games app: 6 apps live on Google Play.</li>
+          <li><b>zazgames.com</b>, a free HTML5 games platform with dozens of categories, including ZazGames Originals made for it.</li>
+        </ul>
+        <div class="chips"><span>Mobile</span><span>Soft-body</span><span>Monetization</span><span>WebGL</span><span>Live ops</span></div>
+        <div class="link-row">
+          <a class="link-arrow" href="https://play.google.com/store/apps/details?id=com.zazgames.squishlab" target="_blank" rel="noopener">Squishlab on Google Play</a>
+          <a class="link-arrow" href="https://play.google.com/store/apps/dev?id=7584914170012817810" target="_blank" rel="noopener">All apps</a>
+          <a class="link-arrow" href="https://zazgames.com" target="_blank" rel="noopener">zazgames.com</a>
+        </div>
+      </div>
+    </article>
   </div>
-  <!-- Document Wrapper end -->
+</section>
 
-  <!-- Back to Top
-============================================= -->
-  <a id="back-to-top" class="rounded-circle" data-bs-toggle="tooltip" title="Back to Top" href="javascript:void(0)"><i
-      class="fas fa-arrow-up"></i></a>
+<!-- AI WORKFLOW -->
+<section class="section section-alt" id="ai">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">How I work</p>
+      <h2>Generative AI as part of production, not a demo</h2>
+      <p class="section-lead">The tools change every month. What stays the same is the loop: a designer's idea becomes something playable fast, the AI's output is checked by code and by eye, and only what is fun survives.</p>
+    </div>
 
-  <!-- JavaScript -->
-  <script src="vendor/jquery/jquery.min.js"></script>
-  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <!-- Easing -->
-  <script src="vendor/jquery.easing/jquery.easing.min.js"></script>
-  <!-- Appear -->
-  <script src="vendor/jquery.appear/jquery.appear.min.js"></script>
-  <!-- WOW animation -->
-  <script src="vendor/wow/wow.min.js"></script>
-  <!-- Images Loaded -->
-  <script src="vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
-  <!-- Typed -->
-  <script src="vendor/typed/typed.min.js"></script>
-  <!-- Parallax Bg -->
-  <script src="vendor/parallaxie/parallaxie.min.js"></script>
-  <!-- Owl Carousel -->
-  <script src="vendor/owl.carousel/owl.carousel.min.js"></script>
-  <!-- isotope Portfolio Filter -->
-  <script src="vendor/isotope/isotope.pkgd.min.js"></script>
-  <!-- Magnific Popup -->
-  <script src="vendor/magnific-popup/jquery.magnific-popup.min.js"></script>
-  <!-- Custom Script -->
-  <script src="js/theme.js"></script>
+    <ol class="pipeline">
+      <li class="reveal">
+        <span class="step">01</span>
+        <h4>Research and design</h4>
+        <p>LLM-assisted research turns into a design bible: references, level rules, a 12-region plan and a 99-row name table in four languages, all kept up to date as decisions are made.</p>
+      </li>
+      <li class="reveal">
+        <span class="step">02</span>
+        <h4>Code with agents</h4>
+        <p>Claude Code works inside the Unity project through MCP: it writes and refactors systems, compiles, reads the console and fixes its own errors. I design the architecture and review every diff.</p>
+      </li>
+      <li class="reveal">
+        <span class="step">03</span>
+        <h4>Generate the art</h4>
+        <p>I write image prompts, then turn the images into 3D models. Blender Python scripts make them game-ready: orientation, triangle budget, a painted texture treatment and rigs.</p>
+      </li>
+      <li class="reveal">
+        <span class="step">04</span>
+        <h4>Build the world from code</h4>
+        <p>Editor builders lay out the level, place props and set up the puzzles. Everything is data and code, so the whole stage can be regenerated after any change.</p>
+      </li>
+      <li class="reveal">
+        <span class="step">05</span>
+        <h4>Check it automatically</h4>
+        <p>Batch builds, scripted camera captures, before-and-after screenshots and play-mode smoke tests catch regressions before I play the build myself.</p>
+      </li>
+    </ol>
+
+    <div class="guardrails reveal">
+      <div>
+        <h4>Guardrails I care about</h4>
+        <ul class="ticks">
+          <li>The output must fit the game: an art bible, palettes and shape rules that every generated asset is checked against.</li>
+          <li>Performance is measured, not guessed: triangle budgets, texture sizes and profiling on target hardware.</li>
+          <li>Every asset is ours. Reference games inspire ideas only, and nothing is ripped.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>What a team gets</h4>
+        <ul class="ticks">
+          <li>Playable prototypes in days, so designers can judge the fun early.</li>
+          <li>Internal tools that keep working after the prototype: builders, importers and test captures.</li>
+          <li>Someone who speaks design, code and technical art, and connects AI to all three.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARCHIVE -->
+<section class="section" id="archive">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Archive · 2021 to 2024</p>
+      <h2>Shipped mobile and casual games</h2>
+      <p class="section-lead">A selection of the 40+ games I have released, for publishers including Moonee, for clients and for ZazGames. Each one was built end to end: code, UI, 3D and 2D art, effects and sound. Click a game for details.</p>
+    </div>
+    <div class="filters" id="filters" role="tablist" aria-label="Filter games"></div>
+    <div class="grid" id="archiveGrid"></div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section section-alt" id="experience">
+  <div class="wrap two-col">
+    <div>
+      <div class="section-head left">
+        <p class="kicker">Experience</p>
+        <h2>8+ years of shipping</h2>
+      </div>
+      <ol class="timeline">
+        <li>
+          <div class="tl-date">Dec 2020 to present</div>
+          <h4>Founder and Lead Game Developer · Gamox</h4>
+          <p>Released 10 hyper-casual games and delivered prototypes for 4 publishers, including Moonee. Now building WaHassaaan and Wire We Go with an AI-assisted pipeline.</p>
+        </li>
+        <li>
+          <div class="tl-date">Jan 2023 to present</div>
+          <h4>Freelance Unity Game Developer and ZazGames</h4>
+          <p>30+ casual and hyper-casual games for clients and for ZazGames, from 3D horror to racing and puzzle games. Squishlab reached 50K+ downloads.</p>
+        </li>
+        <li>
+          <div class="tl-date">Mar 2021 to Dec 2022</div>
+          <h4>Unity Game Developer · 9tales (France, remote)</h4>
+          <p>Built the code base of a playable demo for a blockchain card game, plus 3D models and VFX. Performance work led to a 30% increase in player retention.</p>
+        </li>
+        <li>
+          <div class="tl-date">2018 to 2021</div>
+          <h4>1337 Coding School (42 network)</h4>
+          <p>Computer graphics: a ray-tracing renderer in C, and a Shadowmatic-style shadow puzzle game in Unity. Winner of the 1337 Game Jam (2019).</p>
+        </li>
+      </ol>
+    </div>
+    <div>
+      <div class="section-head left">
+        <p class="kicker">Skills</p>
+        <h2>Toolbox</h2>
+      </div>
+      <div class="skill-group"><h5>Engine and code</h5><div class="chips"><span>Unity 6</span><span>URP</span><span>C#</span><span>HLSL</span><span>Python</span><span>C</span><span>TypeScript</span><span>WebGL</span><span>Git</span></div></div>
+      <div class="skill-group"><h5>Gameplay</h5><div class="chips"><span>Player controllers</span><span>Climbing and traversal</span><span>Physics</span><span>Companion and enemy AI</span><span>NavMesh</span><span>Netcode for GameObjects</span><span>Procedural levels</span><span>UI</span></div></div>
+      <div class="skill-group"><h5>Generative AI</h5><div class="chips"><span>Claude Code</span><span>MCP for Unity and Blender</span><span>Prompt design</span><span>Image-to-3D</span><span>Automated asset processing</span><span>AI-assisted testing</span></div></div>
+      <div class="skill-group"><h5>Technical art</h5><div class="chips"><span>Stylized shaders</span><span>Post-processing</span><span>VFX</span><span>Blender modelling and rigging</span><span>Photoshop</span></div></div>
+      <div class="skill-group"><h5>Shipping</h5><div class="chips"><span>Android</span><span>iOS</span><span>Windows</span><span>HTML5</span><span>Google Play</span><span>AdMob and in-app purchases</span><span>Publisher testing</span></div></div>
+      <div class="skill-group"><h5>Languages</h5><div class="chips"><span>Arabic (native)</span><span>English</span><span>French</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / CONTACT -->
+<section class="section" id="contact">
+  <div class="wrap about">
+    <img class="portrait" src="images/ProfileImage.jpg" alt="Abderrahim Nabaoui">
+    <div>
+      <p class="kicker">About</p>
+      <h2>Hi, I'm Abderrahim.</h2>
+      <p class="section-lead">I make games in Agadir, Morocco. I started with hyper-casual prototypes for publishers, where speed and testing are everything, and I now bring that speed to bigger, more personal games with AI as part of the team. I am looking for a studio where I can build AI-augmented gameplay and the tools that make it fast.</p>
+      <div class="contact-grid">
+        <a href="mailto:nabaoui.abderrahim@gmail.com"><span>Email</span>nabaoui.abderrahim@gmail.com</a>
+        <a href="tel:+212637852855"><span>Phone / WhatsApp</span>+212 637 852 855</a>
+        <a href="https://www.linkedin.com/in/abderrahimnabaoui/" target="_blank" rel="noopener"><span>LinkedIn</span>abderrahimnabaoui</a>
+        <a href="https://github.com/azertfx" target="_blank" rel="noopener"><span>GitHub</span>azertfx</a>
+      </div>
+      <div class="hero-cta">
+        <a class="btn" href="CV/Abderrahim-Nabaoui.pdf" download>Download CV (PDF)</a>
+        <a class="btn btn-ghost" href="mailto:nabaoui.abderrahim@gmail.com">Email me</a>
+      </div>
+      <p class="socials">Gamox: <a href="https://www.youtube.com/@GamoxMa" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.tiktok.com/@gamoxma" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.instagram.com/gamoxma/" target="_blank" rel="noopener">Instagram</a> · <a href="https://x.com/Gamoxma" target="_blank" rel="noopener">X</a> · <a href="https://www.behance.net/azertfx" target="_blank" rel="noopener">Behance</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap"><span>© <span id="year"></span> Abderrahim Nabaoui · Gamox</span><a href="#top">Back to top ↑</a></div>
+</footer>
+
+<!-- Project modal -->
+<div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card">
+    <button class="modal-close" data-close aria-label="Close">×</button>
+    <div class="modal-media">
+      <div class="modal-stage" id="modalStage"></div>
+      <button class="modal-nav prev" id="modalPrev" aria-label="Previous">‹</button>
+      <button class="modal-nav next" id="modalNext" aria-label="Next">›</button>
+      <div class="modal-count" id="modalCount"></div>
+    </div>
+    <div class="modal-body">
+      <div class="feature-meta" id="modalMeta"></div>
+      <h3 id="modalTitle"></h3>
+      <p id="modalInfo"></p>
+      <h5>What I did</h5>
+      <ul class="ticks" id="modalTasks"></ul>
+      <p class="modal-tech" id="modalTech"></p>
+      <a class="link-arrow" id="modalLink" target="_blank" rel="noopener" hidden>Website</a>
+    </div>
+  </div>
+</div>
+
+<script src="js/projects.js"></script>
+<script src="js/site.js"></script>
 </body>
-
 </html>

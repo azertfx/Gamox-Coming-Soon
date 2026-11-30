@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Abderrahim Nabaoui · Game Engineer CV</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root { --ink:#16181d; --soft:#4a4f5a; --mute:#6b7180; --accent:#d9553b; --line:#e6e1da; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family: Inter, system-ui, sans-serif; color: var(--ink); font-size: 9.2pt; line-height: 1.42; background:#fff; }
+  .page { width: 210mm; min-height: 297mm; padding: 13mm 15mm 11mm; margin: 0 auto; }
+  .page + .page { page-break-before: always; }
+  header { display:block; padding-bottom:3.5mm; border-bottom: 2px solid var(--ink); }
+  h1 { white-space:nowrap; font-family:'Space Grotesk', Inter, sans-serif; font-size: 23pt; letter-spacing:-.5px; margin:0; line-height:1; }
+  .role { white-space:nowrap; font-size: 10.5pt; font-weight:600; color: var(--accent); margin-top: 2.2mm; }
+  .contact { margin-top:2.6mm; font-size: 8.6pt; color: var(--soft); line-height:1.65; }
+  .contact a { color: var(--ink); text-decoration:none; font-weight:500; }
+  h2 { font-family:'Space Grotesk', Inter, sans-serif; font-size: 10pt; letter-spacing: 1.6px; text-transform: uppercase; margin: 5mm 0 2mm; color: var(--ink); display:flex; align-items:center; gap:3mm; }
+  h2::after { content:""; flex:1; height:1px; background: var(--line); }
+  p { margin: 0 0 1.6mm; }
+  .summary { font-size: 9.6pt; color: #262a31; }
+  .item { margin-bottom: 3.2mm; break-inside: avoid; }
+  .item-head { display:flex; justify-content:space-between; align-items:baseline; gap: 4mm; }
+  .item-title { font-weight:700; font-size: 9.8pt; }
+  .item-title span { font-weight:500; color: var(--soft); }
+  .date { font-size: 8.4pt; color: var(--mute); white-space:nowrap; font-weight:500; }
+  .sub { font-size: 8.4pt; color: var(--mute); margin: .4mm 0 1.2mm; }
+  .sub a { color: var(--accent); text-decoration:none; }
+  ul { margin: 0; padding-left: 4.2mm; }
+  li { margin: 0 0 .9mm; }
+  li::marker { color: var(--accent); }
+  b { font-weight:600; }
+  .skills { display:grid; grid-template-columns: 34mm 1fr; gap: 1.4mm 4mm; }
+  .skills dt { font-weight:700; }
+  .skills dd { margin:0; color:#262a31; }
+  .two { display:grid; grid-template-columns: 1fr 1fr; gap: 0 8mm; }
+  .stats { display:grid; grid-template-columns: repeat(4,1fr); gap: 3mm; margin: 3.5mm 0 1mm; }
+  .stat { border:1px solid var(--line); border-radius: 2mm; padding: 2mm 2.6mm; }
+  .stat b { display:block; font-family:'Space Grotesk', Inter, sans-serif; font-size: 14pt; line-height:1.1; color: var(--accent); }
+  .stat span { font-size: 7.8pt; color: var(--soft); }
+  footer { margin-top: 4mm; font-size: 7.6pt; color: var(--mute); text-align:center; }
+  @media screen { body { background:#eceae6; } .page { background:#fff; margin: 8mm auto; box-shadow: 0 2px 18px rgba(0,0,0,.12); } }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <header>
+    <div>
+      <h1>ABDERRAHIM NABAOUI</h1>
+      <div class="role">Senior Unity Game Engineer · AI-Assisted Game Development</div>
+    </div>
+    <div class="contact">
+      Agadir, Morocco · open to remote · <a href="mailto:nabaoui.abderrahim@gmail.com">nabaoui.abderrahim@gmail.com</a> · +212 637 852 855<br>
+      Portfolio <a href="https://game.gamox.online">game.gamox.online</a> · <a href="https://www.linkedin.com/in/abderrahimnabaoui/">linkedin.com/in/abderrahimnabaoui</a> · 
+      <a href="https://www.gamox.ma">gamox.ma</a> · <a href="https://zazgames.com">zazgames.com</a> · <a href="https://github.com/azertfx">github.com/azertfx</a>
+    </div>
+  </header>
+
+  <h2>Summary</h2>
+  <p class="summary">Unity game engineer with <b>8+ years</b> of shipping games and <b>40+ released titles</b> on mobile, web and PC. I founded the studio <b>Gamox</b> and co-founded the games platform <b>ZazGames</b>. I build games with generative AI inside the production loop: LLM coding agents that drive Unity and Blender through MCP, image-to-3D models cleaned up by my own Blender pipeline, and C# editor tools that rebuild whole levels from code. The goal is the one that matters to a designer: <b>find the fun faster</b>, then ship it at quality.</p>
+
+  <div class="stats">
+    <div class="stat"><b>40+</b><span>games released (mobile, HTML5, PC)</span></div>
+    <div class="stat"><b>50K+</b><span>downloads, Squishlab on Google Play</span></div>
+    <div class="stat"><b>8+ yrs</b><span>Unity, C#, from prototype to store</span></div>
+    <div class="stat"><b>4</b><span>hyper-casual publishers, prototypes delivered</span></div>
+  </div>
+
+  <h2>Selected projects</h2>
+
+  <div class="item">
+    <div class="item-head"><div class="item-title">WaHassaaan <span>· painterly 3D climbing game about Morocco · Unity 6, URP, PC</span></div><div class="date">Jun 2026 – present</div></div>
+    <div class="sub">Gamox · solo developer, in development · one continuous climb through Morocco's 12 regions, painted like watercolour</div>
+    <ul>
+      <li><b>AI-assisted production:</b> LLM agents (Claude Code) connected to Unity and Blender through MCP servers write and refactor C#, run batch builds, take screenshots and run play-mode smoke tests. I direct the design and review every change.</li>
+      <li><b>Generative art pipeline:</b> I turn my generated images into 3D models, then Blender Python scripts re-orient, decimate and repaint them. On 26 models this cut <b>3.08M triangles to about 105K</b> and dropped the normal and roughness maps. A goat model was rigged with walk, idle and graze loops.</li>
+      <li><b>Procedural level building:</b> C# editor builders generate the whole 260 m stage from code (two halves, 11 sections). Design changes are a rebuild, not hand edits.</li>
+      <li><b>Rendering:</b> 8 custom HLSL shaders for the watercolour look: surface wash, sky, volumetric atmosphere and clouds, water, sun shafts, and a post-process with soft edges, paper grain and dry brush.</li>
+      <li><b>Gameplay systems:</b> climbing where every edge can be grabbed, ledge grab, glide ability, Verlet cape, a goat companion that follows the player and helps with puzzles for two, landing feedback, and name tags in 4 languages (Arabic, Tamazight, French, English).</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head"><div class="item-title">Wire We Go <span>· physics co-op game · Unity 6, Netcode for GameObjects, PC</span></div><div class="date">Sep 2026 – present</div></div>
+    <div class="sub">Gamox · <a href="https://www.gamox.ma">gamox.ma</a> · environment reveal published, Steam page coming</div>
+    <ul>
+      <li>Two players chained to a cart push a live ring along a high-voltage wire. The cart is steered by the difference between their pushes, and touching the wire for about a second shocks both players.</li>
+      <li>Online and LAN co-op with Netcode for GameObjects. A whip-carrying robot overseer reacts to the crew's pace, and a seven-stage route uses stage joins as checkpoints.</li>
+      <li>Worker editor with body-shape sliders and wobble physics, scavenged gear, and paint applied directly onto clothes and faces. Built the game's website.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head"><div class="item-title">ZazGames <span>· HTML5 games platform and mobile apps</span></div><div class="date">Co-founder · 2020 – present</div></div>
+    <div class="sub"><a href="https://zazgames.com">zazgames.com</a> · <a href="https://play.google.com/store/apps/dev?id=7584914170012817810">6 apps on Google Play</a></div>
+    <ul>
+      <li><b>Squishlab: Butter Squishy</b> (Unity, Android and iOS): <b>50K+ downloads</b>. A soft-body ASMR squishy toy and virtual pet, with AdMob ads and in-app purchases. Follow-up: <b>Butter Squishy World</b> (1K+).</li>
+      <li>Runs a free browser-games platform with dozens of categories, including <b>ZazGames Originals</b> made for it, plus an all-in-one Android app. I handle the WebGL builds, publishing and ad monetization.</li>
+    </ul>
+  </div>
+
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Experience</h2>
+
+  <div class="item">
+    <div class="item-head"><div class="item-title">Founder &amp; Lead Game Developer <span>· Gamox</span></div><div class="date">Dec 2020 – present · Agadir, Morocco</div></div>
+    <ul>
+      <li>Led the development and release of 10 hyper-casual mobile games, prototyping for <b>4 publishers</b> including Moonee (Brain Master 3D, Smart Run 3D, Stack Crowds Running 3D). Built JSON-driven level generation for fast content iteration.</li>
+      <li>Now building two original PC games, WaHassaaan and Wire We Go. Gamox is a small independent studio: I cover design, code, technical art and marketing, with AI tools in each step.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="item-head"><div class="item-title">Freelance Unity Game Developer <span>· Auto-Entrepreneur</span></div><div class="date">Jan 2023 – present · Morocco (remote clients)</div></div>
+    <ul>
+      <li>Developed and released <b>30+ casual and hyper-casual games</b> for clients and for ZazGames: 3D horror and escape games, FPS and action, racing and driving simulators, 2D puzzle, stacking and coloring games.</li>
+      <li>Owned every game end to end: gameplay code, UI, low-poly 3D models and animation in Blender, VFX and sound, mobile and web builds, and store releases.</li>
+      <li>Improved game performance and player engagement by up to 40% through optimization and iteration on client feedback.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head"><div class="item-title">Unity Game Developer <span>· 9tales</span></div><div class="date">Mar 2021 – Dec 2022 · France (remote)</div></div>
+    <ul>
+      <li>Built the code base of a playable demo for a blockchain card game with 9 playable races, working from the game design document.</li>
+      <li>Implemented card gameplay, 3D models and VFX, and worked with the design and art teams. Performance work led to a <b>30% increase in player retention</b>.</li>
+    </ul>
+  </div>
+
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>Engine &amp; code</dt><dd>Unity (6, URP), C#, HLSL / ShaderLab, Python (Blender bpy, tooling), C, JavaScript / TypeScript, HTML5 / WebGL, Git</dd>
+    <dt>Gameplay</dt><dd>Player controllers, climbing and traversal, physics gameplay, companion and enemy AI, NavMesh, multiplayer (Netcode for GameObjects), UI, save systems, procedural and data-driven levels</dd>
+    <dt>Generative AI</dt><dd>LLM coding agents (Claude Code), MCP servers for Unity and Blender, prompt design for image and image-to-3D generation, automated asset processing, AI-assisted research, design documents and smoke tests</dd>
+    <dt>Technical art</dt><dd>Stylized and watercolour shaders, post-processing, VFX and particles, Blender modelling, rigging and Python, mesh decimation, texture baking, Photoshop</dd>
+    <dt>Shipping</dt><dd>Android, iOS, WebGL, Windows; Google Play, AdMob and in-app purchases; performance profiling; working with publishers and testing prototypes on market metrics</dd>
+  </dl>
+
+  <h2>Education</h2>
+  <div class="item">
+    <div class="item-head"><div class="item-title">1337 Coding School <span>(42 network) · Information Technology Architect</span></div><div class="date">Sep 2018 – Oct 2021</div></div>
+    <ul>
+      <li>Computer graphics and game development. Wrote a ray-tracing renderer in C with reflections, transparency and textures, and rebuilt a Shadowmatic-style shadow puzzle game in Unity (URP).</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="item-head"><div class="item-title">EWA School <span>· Associate Degree in Web Development and Multimedia</span></div><div class="date">Oct 2013 – Oct 2015</div></div>
+  </div>
+  <div class="item">
+    <div class="item-head"><div class="item-title">Ibn Zohr University, Faculty of Sciences <span>· Physics</span></div><div class="date">2011 – 2013</div></div>
+  </div>
+
+  <div class="two">
+    <div>
+      <h2>Awards &amp; events</h2>
+      <ul>
+        <li>Winner, 1337 Game Jam (2019)</li>
+        <li>Participant, Google for MENA Summit (2019)</li>
+        <li>Participant, AI Hack Tunisia (2018)</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Languages</h2>
+      <ul>
+        <li>Arabic: native</li>
+        <li>English: professional, written and spoken</li>
+        <li>French: professional, written and spoken</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>Portfolio with videos and every project: game.gamox.online</footer>
+</section>
+
+</body>
+</html>
