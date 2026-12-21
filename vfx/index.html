@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VFX · Abderrahim Nabaoui · Stylized real-time VFX for mobile</title>
+  <meta name="description" content="Stylized real-time VFX for a casual mobile creature-battle game: Unity Particle System, dissolve shaders, painted flipbooks, mobile budgets. Every effect captured from the game camera.">
+  <meta property="og:title" content="Stylized real-time VFX for mobile · Abderrahim Nabaoui">
+  <meta property="og:description" content="Combat, ultimates, buffs and UI effects for a mobile creature battler. Unity Shuriken + dissolve shaders, built for phones.">
+  <meta property="og:image" content="https://game.gamox.online/vfx/posters/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vfx.css">
+</head>
+<body>
+<canvas id="sparks" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="brand" href="../" aria-label="Back to portfolio"><span class="brand-mark">AN</span><span class="brand-name">Abderrahim Nabaoui</span></a>
+  <nav class="nav-links">
+    <a href="#arena">Arena</a>
+    <a href="#principles">Principles</a>
+    <a href="#mobile">Mobile</a>
+    <a href="#all">All effects</a>
+    <a class="btn btn-small" href="../#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <video class="hero-video" src="clips/reel.mp4" poster="posters/reel.webp" autoplay muted loop playsinline preload="auto"></video>
+  <div class="hero-shade"></div>
+  <div class="hero-inner wrap">
+    <p class="kicker">Real-time VFX · Unity · Mobile</p>
+    <h1>Effects that <em>read</em>, hit and <em>feel good</em>, on a phone.</h1>
+    <p class="lead">Stylized VFX for a casual creature battler. Every clip is captured from the game camera.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#arena">Play the effects</a>
+      <a class="btn btn-ghost" href="#mobile">Mobile budgets</a>
+    </div>
+    <ul class="stats" id="heroStats">
+      <li><b>20</b><span>effects</span></li>
+      <li><b>18</b><span>new creatures, one per power</span></li>
+      <li><b>~13</b><span>avg peak draw calls</span></li>
+      <li><b>1</b><span>shared dissolve shader · URP + Built-in</span></li>
+    </ul>
+  </div>
+  <a class="scroll-cue" href="#arena" aria-label="Scroll to the arena"><span></span></a>
+</section>
+
+<!-- ARENA -->
+<section class="section" id="arena">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Arena</p>
+      <h2>Pick a power. Slow it down. Step the frames.</h2>
+    </div>
+
+    <div class="arena-grid">
+      <div class="arena">
+        <div class="screen" id="screen">
+          <video id="arenaVideo" playsinline muted preload="auto"></video>
+          <div class="screen-hud">
+            <span class="hud-title" id="hudTitle">TIDAL LANCE</span>
+            <span class="hud-num" id="hudNum">01 / 20</span>
+          </div>
+          <div class="screen-flash" id="screenFlash"></div>
+          <div class="speed-badge" id="speedBadge">1×</div>
+        </div>
+
+        <div class="timeline" id="timeline" title="Click to scrub">
+          <div class="tl-phase tl-ant" id="tlAnt"><span>Anticipation</span></div>
+          <div class="tl-phase tl-dis" id="tlDis"><span>Dissipation</span></div>
+          <div class="tl-hit" id="tlHit"><span>Impact</span></div>
+          <div class="tl-head" id="tlHead"></div>
+        </div>
+
+        <div class="controls">
+          <button class="ctl" id="btnPrev" aria-label="Previous effect">⟨</button>
+          <button class="ctl ctl-main" id="btnPlay" aria-label="Play or pause">❚❚</button>
+          <button class="ctl" id="btnNext" aria-label="Next effect">⟩</button>
+          <span class="ctl-sep"></span>
+          <button class="ctl" id="btnBack" aria-label="One frame back">−1f</button>
+          <button class="ctl" id="btnFwd" aria-label="One frame forward">+1f</button>
+          <span class="ctl-sep"></span>
+          <div class="speeds" role="group" aria-label="Playback speed">
+            <button class="spd active" data-rate="1">1×</button>
+            <button class="spd" data-rate="0.5">½×</button>
+            <button class="spd" data-rate="0.25">¼×</button>
+            <button class="spd" data-rate="0.1">⅒×</button>
+          </div>
+        </div>
+
+        <div class="ability-bar" id="abilityBar"></div>
+      </div>
+
+      <aside class="breakdown" id="breakdown">
+        <p class="bd-tags" id="bdTags"></p>
+        <h3 id="bdTitle"></h3>
+        <p class="bd-intent" id="bdIntent"></p>
+        <p class="bd-principle"><b>Principle</b> <span id="bdPrinciple"></span></p>
+        <div class="perf">
+          <div class="perf-row"><span>Peak draw calls</span><b id="pfDraws"></b></div>
+          <div class="meter"><i id="mtDraws"></i><em style="left:80%"></em></div>
+          <div class="perf-row"><span>Peak live particles (cap)</span><b id="pfParts"></b></div>
+          <div class="meter"><i id="mtParts"></i><em style="left:75%"></em></div>
+          <div class="perf-cells">
+            <div><b id="pfEmit"></b><span>emitters</span></div>
+            <div><b id="pfMats"></b><span>materials</span></div>
+            <div><b id="pfLife"></b><span>lifetime</span></div>
+            <div><b id="pfHit"></b><span>impact at</span></div>
+          </div>
+          <p class="perf-note">Unity editor audit. Marker = mobile budget (16 draws · 160 particles).</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- PRINCIPLES -->
+<section class="section section-alt" id="principles">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Principles</p>
+      <h2>Every effect is checked against six rules.</h2>
+      <p class="section-lead">Hover a card to see the rule in a real effect.</p>
+    </div>
+    <div class="principles" id="principlesGrid"></div>
+  </div>
+</section>
+
+<!-- MOBILE -->
+<section class="section" id="mobile">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Built for phones</p>
+      <h2>Look first. Then make it cheap without losing the look.</h2>
+    </div>
+    <div class="mobile-grid">
+      <div class="chart-card">
+        <div class="chart-head"><b>Peak draw calls per effect</b><span><i class="lg-ok"></i>in budget <i class="lg-over"></i>flagged for an optimisation pass</span></div>
+        <div class="bars" id="drawBars"></div>
+        <p class="perf-note">Budget line: 16 draw calls. Unity editor audit, not yet profiled on a device.</p>
+      </div>
+      <ul class="tech">
+        <li><b>Particle System first</b><span>Shuriken for everything; shaders only where particles can't make the look.</span></li>
+        <li><b>One dissolve shader</b><span>Reveal / erode / flow masks driven per particle. URP and Built-in SubShaders.</span></li>
+        <li><b>Painted 2×2 flipbooks</b><span>1024 atlases, many effects share textures and materials.</span></li>
+        <li><b>Hard caps, no costly modules</b><span>Small max-particle caps, no collision or lights; fake bounces with curves.</span></li>
+        <li><b>Alpha body + additive core</b><span>Shapes survive bright skies without leaning on bloom.</span></li>
+        <li><b>Pooled, code-built prefabs</b><span>C# builders regenerate every effect: one change, every prefab updated.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ALL EFFECTS -->
+<section class="section section-alt" id="all">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Library</p>
+      <h2>All effects</h2>
+    </div>
+    <div class="filters" id="filters">
+      <button class="flt active" data-f="all">All</button>
+      <button class="flt" data-f="attack">Attacks</button>
+      <button class="flt" data-f="ult">Ultimates</button>
+      <button class="flt" data-f="support">Defence & buffs</button>
+      <button class="flt" data-f="ui">UI & meta</button>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section" id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Process</p>
+      <h2>From brief to shippable, frame by frame.</h2>
+    </div>
+    <ol class="steps">
+      <li><b>Brief</b><span>Event or process, footprint, weight, camera.</span></li>
+      <li><b>Reference</b><span>Two shipped effects broken down at contact, +2, +6 frames, end.</span></li>
+      <li><b>Blockout</b><span>Primary shape and timing from the game camera.</span></li>
+      <li><b>Build in passes</b><span>Colour ramp, secondary, world reaction, residue, polish.</span></li>
+      <li><b>Review</b><span>Slow-motion captures, stills + motion, fix the biggest gap.</span></li>
+      <li><b>Budget</b><span>Audit draws, caps, materials. Optimise without cutting the look.</span></li>
+    </ol>
+    <p class="ai-note">AI-assisted pipeline: I direct the art and review every frame; Claude Code builds through the Unity editor, and Codex paints the original textures and creatures.</p>
+  </div>
+</section>
+
+<!-- CREATURES -->
+<section class="section section-alt" id="creatures">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Cast</p>
+      <h2>One new creature per power.</h2>
+      <p class="section-lead">Each has an idle and a cast pose, so the effect and the character tell one story.</p>
+    </div>
+    <div class="roster" id="roster"></div>
+  </div>
+</section>
+
+<section class="section cta">
+  <div class="wrap">
+    <h2>Let's make something that feels great to hit.</h2>
+    <div class="hero-cta center">
+      <a class="btn" href="../#contact">Get in touch</a>
+      <a class="btn btn-ghost" href="../CV/Abderrahim-Nabaoui.pdf" download>Download CV</a>
+      <a class="btn btn-ghost" href="../">Back to portfolio</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer"><div class="wrap">© Abderrahim Nabaoui · Original effects, creatures and textures. No assets from other games.</div></footer>
+
+<script src="vfx.js"></script>
+</body>
+</html>
