@@ -1,4 +1,4 @@
-/* VFX page: arena player, principles, budgets chart, library, roster, cursor sparks. No framework. */
+/* VFX page: arena player, six-principle lenses, budgets + reuse, process case study, cursor sparks. No framework. */
 (() => {
   const FPS = 30, PRE = 0.3, TAIL = 0.35;
   const DRAW_BUDGET = 16, PART_BUDGET = 160;
@@ -138,33 +138,107 @@
   new IntersectionObserver((es, ob) => { es.forEach(e => { if (e.isIntersecting) { video.play().catch(() => {}); ob.disconnect(); } }); }, { threshold: .4 }).observe(screen);
   function goArena(i) { select(i, true); $('#arena').scrollIntoView({ behavior: 'smooth' }); }
 
-  /* ---------- principles ---------- */
+  /* ---------- six principles: lens viewer ---------- */
   const PR = [
-    { t: 'Read in one frame', p: 'One primary shape at phone size. Detail supports it, never replaces it.', fx: 12 },
-    { t: 'Anticipation → impact → dissipation', p: 'Fast arrival, a short hold, an uneven fade. Timing with contrast.', fx: 1 },
-    { t: 'Show the footprint', p: 'The visual fills the gameplay area, so players know if they were hit.', fx: 2 },
-    { t: 'The world reacts', p: 'Hit stop, shake, flinch, ground marks, light on the target.', fx: 7 },
-    { t: 'Shader in, shader out', p: 'Elements reveal and erode through dissolve masks. Never a flat alpha fade.', fx: 9 },
-    { t: 'Each material behaves', p: 'Energy glows. Matter is lit: ice stays ice, dust falls, leaves drift.', fx: 5 },
+    { t: 'Gameplay', rule: 'Effects exist to tell the player something. Beauty comes second.', how: ['Visual footprint = hitbox', 'The wind-up reads before the hit', 'Damage, heal, control: one signature each'], fx: 2, mode: 'svg', base: 'lens/gameplay.webp', tag: 'Footprint' },
+    { t: 'Shape', rule: 'One readable silhouette, built from big, medium and small shapes.', how: ['Squint test at phone size', 'Shapes follow the force; every end tapers', 'No twins, no even spacing'], fx: 0, mode: 'wipe', base: 'lens/shape.webp', lens: 'lens/shape_sil.webp', tag: 'Silhouette' },
+    { t: 'Value', rule: 'Light against dark decides what reads, before any colour.', how: ['Brightest value only at the focus', 'Dark core + white rim hold on a bright sky', 'Checked in greyscale first'], fx: 12, mode: 'wipe', base: 'lens/value.webp', lens: 'lens/value_post.webp', tag: '5 value steps' },
+    { t: 'Colour', rule: 'Hot core, saturated body, darker edge. Colour says what it is.', how: ['The element reads before it lands', 'One accent hue: cosmic purple against fire', 'Alpha body, no bloom crutch on bright skies'], fx: 7, mode: 'wipe', base: 'lens/colour.webp', lens: 'lens/colour_cut.webp', tag: 'Effect pixels only' },
+    { t: 'Timing', rule: 'Fast in, short hold, slow and uneven out.', how: ['Anticipation → impact → dissipation', 'Rhythm: small, small, BIG', 'Hit stop 0.1 s + shake on the finisher'], fx: 19, mode: 'chart', tag: 'Measured brightness per frame' },
+    { t: 'Composition', rule: 'Lead the eye. Never bury the characters.', how: ['Eye path: caster → sky → target', 'Focus off-centre, on the target side', 'Faces stay clear of the brightest layer'], fx: 1, mode: 'svg', base: 'lens/composition.webp', tag: 'Eye path' },
   ];
-  const pg = $('#principlesGrid');
+  const stage = $('#lensStage'), lBase = $('#lensBase'), lLayer = $('#lensLayer'), lImg = $('#lensImg'), lSvg = $('#lensSvg'), lChart = $('#lensChart');
+  const lRange = $('#lensRange'), lHandle = $('#lensHandle'), tabs = $('#lensTabs');
+  let LD = null, prCur = 0, prAuto = true, prTimer = 0, wipeAnim = 0;
+  fetch('lens/lens.json').then(r => r.json()).then(d => { LD = d; showPr(prCur); }).catch(() => {});
   PR.forEach((p, k) => {
-    const f = FX[p.fx];
-    const c = el('article', 'pr reveal', `<img src="${f.poster}" alt="" loading="lazy"><video muted loop playsinline preload="none" src="${f.clip}"></video>
-      <div class="pr-body"><span class="pr-num">0${k + 1}</span><h3>${p.t}</h3><p>${p.p}</p><span class="pr-fx">▶ ${f.t}</span></div>`);
-    const v = c.querySelector('video'), img = c.querySelector('img');
-    v.style.opacity = 0;
-    const on = () => { v.currentTime = Math.max(0, f.hitT - .5); v.play().then(() => { v.style.opacity = 1; img.style.opacity = 0; }).catch(() => {}); };
-    const off = () => { v.pause(); v.style.opacity = 0; img.style.opacity = 1; };
-    c.addEventListener('mouseenter', on); c.addEventListener('mouseleave', off);
-    c.addEventListener('click', () => goArena(p.fx));
-    pg.appendChild(c);
+    const li = el('li', '', `<button role="tab"><span class="lt-n">0${k + 1}</span><b>${p.t}</b><i></i></button>`);
+    li.querySelector('button').addEventListener('click', () => { prAuto = false; showPr(k); });
+    tabs.appendChild(li);
   });
+  function setWipe(v) { lLayer.style.clipPath = `inset(0 0 0 ${v}%)`; lHandle.style.left = v + '%'; lRange.value = v; }
+  lRange.addEventListener('input', () => { prAuto = false; cancelAnimationFrame(wipeAnim); setWipe(+lRange.value); });
+  const svgNS = 'http://www.w3.org/2000/svg';
+  function svgEl(tag, attrs, txt) { const e = document.createElementNS(svgNS, tag); for (const a in attrs) e.setAttribute(a, attrs[a]); if (txt) e.textContent = txt; lSvg.appendChild(e); return e; }
+  function label(x, y, txt, anchor) { svgEl('text', { x, y, class: 'sv-lab', 'text-anchor': anchor || 'middle' }, txt); }
+  function drawSvg(k) {
+    lSvg.innerHTML = '<defs><marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#fff"/></marker></defs>';
+    if (k === 0 && LD) {
+      const [x0, y0, x1, y1] = LD.gameplay.bbox, W = 960, H = 540;
+      const cx = (x0 + x1) / 2 * W, rx = (x1 - x0) / 2 * W, gy = y1 * H - 12;
+      svgEl('ellipse', { cx, cy: gy, rx, ry: 34, class: 'sv-zone' });
+      svgEl('rect', { x: x0 * W, y: y0 * H, width: (x1 - x0) * W, height: (y1 - y0) * H, rx: 14, class: 'sv-box' });
+      label(cx, y0 * H - 14, 'Visual = hit area');
+      svgEl('path', { d: `M210,${gy - 90} Q ${(210 + x0 * W) / 2},${gy - 210} ${x0 * W - 18},${gy - 110}`, class: 'sv-path', 'marker-end': 'url(#arw)' });
+      label((210 + x0 * W) / 2, gy - 178, 'Cast reads first');
+    }
+    if (k === 5 && LD) {
+      const [fx, fy] = LD.composition.focal, X = fx * 960, Y = fy * 540;
+      [320, 640].forEach(x => svgEl('line', { x1: x, y1: 0, x2: x, y2: 540, class: 'sv-grid' }));
+      [180, 360].forEach(y => svgEl('line', { x1: 0, y1: y, x2: 960, y2: y, class: 'sv-grid' }));
+      svgEl('path', { d: `M175,300 Q 360,40 ${X - 20},48`, class: 'sv-path', 'marker-end': 'url(#arw)' });
+      svgEl('path', { d: `M${X},70 L ${X},${Y - 70}`, class: 'sv-path', 'marker-end': 'url(#arw)' });
+      svgEl('circle', { cx: X, cy: Y, r: 62, class: 'sv-focus' });
+      svgEl('circle', { cx: 160, cy: 330, r: 70, class: 'sv-safe' });
+      label(160, 430, '1 · Caster stays clear'); label(X - 120, 36, '2 · Sky beat', 'end'); label(X, Y + 98, '3 · Impact focus');
+    }
+  }
+  function drawChart() {
+    if (!LD) return;
+    const c = LD.timing.curve, n = c.length, fps = LD.timing.fps, pre = LD.timing.pre, W = 960, H = 330, padL = 40, padR = 20, top = 58;
+    const x = i => padL + (W - padL - padR) * i / (n - 1), y = v => top + (H - top - 26) * (1 - v), tx = t => x((pre + t) * fps);
+    const beats = LD.timing.beats, end = beats[2] + 0.45;
+    let pts = c.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+    const lab = ['1', '2', 'BIG'];
+    let s = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="tc-svg">
+      <rect x="${tx(0)}" y="${top}" width="${tx(beats[0]) - tx(0)}" height="${H - top - 26}" class="tc-ant"/>
+      <rect x="${tx(beats[0])}" y="${top}" width="${tx(end) - tx(beats[0])}" height="${H - top - 26}" class="tc-hit"/>
+      <rect x="${tx(end)}" y="${top}" width="${x(n - 1) - tx(end)}" height="${H - top - 26}" class="tc-dis"/>
+      <text x="${(tx(0) + tx(beats[0])) / 2}" y="44" class="tc-ph">Anticipation</text>
+      <text x="${(tx(beats[0]) + tx(end)) / 2}" y="44" class="tc-ph">Small · small · BIG</text>
+      <text x="${(tx(end) + x(n - 1)) / 2}" y="44" class="tc-ph">Dissipation</text>
+      <polygon points="${x(0)},${y(0)} ${pts} ${x(n - 1)},${y(0)}" class="tc-area"/>
+      <polyline points="${pts}" class="tc-line"/>`;
+    beats.forEach((b, k) => { s += `<line x1="${tx(b)}" x2="${tx(b)}" y1="${top}" y2="${H - 26}" class="tc-beat${k === 2 ? ' big' : ''}"/><text x="${tx(b)}" y="${H - 32}" text-anchor="middle" class="tc-bl${k === 2 ? ' big' : ''}">${lab[k]}</text>`; });
+    for (let t = 0; t <= 3; t += 0.5) s += `<text x="${tx(t)}" y="${H - 6}" class="tc-ax">${t.toFixed(1)}s</text>`;
+    s += '</svg><div class="tc-thumbs">' + [0.15, 0.5, 0.87, 1.07, 1.33, 2.4].map((t, k) => `<figure><img src="lens/timing_t${k + 1}.webp" alt="" loading="lazy"><figcaption>${t.toFixed(2)} s</figcaption></figure>`).join('') + '</div>';
+    lChart.innerHTML = s;
+  }
+  function showPr(k) {
+    prCur = k; const p = PR[k], f = FX[p.fx];
+    tabs.querySelectorAll('li').forEach((li, j) => { li.classList.toggle('active', j === k); li.querySelector('button').setAttribute('aria-selected', j === k); });
+    stage.dataset.mode = p.mode;
+    $('#lensRule').textContent = p.rule;
+    $('#lensHow').innerHTML = p.how.map(h => `<li>${h}</li>`).join('');
+    $('#lensFx span').textContent = `${f.t} in the arena`;
+    $('#lensTagR').textContent = p.tag;
+    const sw = $('#lensSwatches');
+    if (k === 3 && LD) {
+      const cs = LD.colour.filter(c => c.pct >= 5);
+      sw.innerHTML = '<span class="sw-cap">Measured from the frame · core → edge</span><div class="sw-row">' + cs.map(c => `<i style="background:${c.hex}" title="${c.hex} · ${c.pct}%"></i>`).join('') + '</div>';
+    } else sw.innerHTML = `<span class="sw-cap">Example</span><b class="sw-fx">${f.n} · ${f.t}</b>`;
+    if (p.mode === 'chart') { drawChart(); lSvg.innerHTML = ''; }
+    else {
+      lBase.src = p.base;
+      if (p.mode === 'wipe') {
+        lImg.src = p.lens; lSvg.innerHTML = ''; cancelAnimationFrame(wipeAnim);
+        const t0 = performance.now(); setWipe(100);
+        const go = now => { const a = Math.min(1, (now - t0) / 1100), e = 1 - Math.pow(1 - a, 3); setWipe(100 - 50 * e); if (a < 1) wipeAnim = requestAnimationFrame(go); };
+        setTimeout(() => { wipeAnim = requestAnimationFrame(go); }, 350);
+      } else drawSvg(k);
+    }
+    clearTimeout(prTimer);
+    if (prAuto) prTimer = setTimeout(() => { if (prAuto && inViewLoose(stage)) showPr((prCur + 1) % PR.length); else if (prAuto) showPr(prCur); }, 8000);
+  }
+  function inViewLoose(n) { const r = n.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }
+  $('#lensFx').addEventListener('click', () => goArena(PR[prCur].fx));
+  stage.addEventListener('pointerdown', () => { prAuto = false; clearTimeout(prTimer); });
+  showPr(0);
 
   /* ---------- draw-call chart ---------- */
   const bars = $('#drawBars'), maxD = 22;
   bars.style.setProperty('--n', FX.length);
-  const budget = el('div', 'budget', `<span>budget ${DRAW_BUDGET}</span>`); budget.style.bottom = `calc(21px + (100% - 41px) * ${DRAW_BUDGET / maxD})`;
+  const budget = el('div', 'budget'); budget.style.bottom = `calc(21px + (100% - 41px) * ${DRAW_BUDGET / maxD})`;
   bars.appendChild(budget);
   FX.forEach((f, i) => {
     const b = el('div', 'bar' + (f.draws > DRAW_BUDGET ? ' over' : ''), `<b>${f.draws}</b><i data-h="${f.draws / maxD}"></i><small>${f.n}</small>`);
@@ -174,33 +248,59 @@
   });
   new IntersectionObserver((es, ob) => { es.forEach(e => { if (e.isIntersecting) { bars.querySelectorAll('i').forEach(i => i.style.height = `calc((100% - 41px) * ${i.dataset.h})`); ob.disconnect(); } }); }, { threshold: .3 }).observe(bars);
 
-  /* ---------- library cards ---------- */
-  const cards = $('#cards');
-  FX.forEach((f, i) => {
-    const c = el('article', 'card reveal', `<div class="thumb"><img src="${f.poster}" alt="${f.t}" loading="lazy"><video muted loop playsinline preload="none"></video><span class="num">${f.n}</span></div>
-      <div class="meta"><h3>${f.t}</h3><p>${f.tags}</p></div>`);
-    c.dataset.cat = f.cat;
-    const v = c.querySelector('video');
-    c.addEventListener('mouseenter', () => { if (!v.src) v.src = f.clip; v.play().then(() => v.classList.add('ready')).catch(() => {}); });
-    c.addEventListener('mouseleave', () => { v.pause(); v.classList.remove('ready'); });
-    c.addEventListener('click', () => goArena(i));
-    cards.appendChild(c);
+  /* ---------- reuse: shared materials (from the C# builders) ---------- */
+  const REUSE = [
+    { m: 'M_Dis_Rocks', d: 'debris', fx: [5, 7, 12, 17] },
+    { m: 'M_Dis_PowerMatter', d: 'sparks & bits', fx: [11, 13, 17] },
+    { m: 'M_Dis_LootLight', d: 'reward glow', fx: [13, 14, 15] },
+    { m: 'T_FB_SoftRibbon', d: 'trail texture', fx: [2, 3] },
+  ];
+  const rr = $('#reuseRows');
+  REUSE.forEach(r => {
+    const row = el('div', 'reuse-row', `<div class="rr-m"><code>${r.m}</code><span>${r.d}</span></div><div class="rr-fx"></div><b class="rr-n">×${r.fx.length}</b>`);
+    r.fx.forEach(i => { const b = el('button', 'rr-chip', `<img src="${FX[i].poster}" alt=""><span>${FX[i].n}</span>`); b.title = FX[i].t; b.addEventListener('click', () => goArena(i)); row.querySelector('.rr-fx').appendChild(b); });
+    rr.appendChild(row);
   });
-  document.querySelectorAll('.flt').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('.flt').forEach(x => x.classList.toggle('active', x === b));
-    const f = b.dataset.f;
-    cards.querySelectorAll('.card').forEach(c => c.classList.toggle('hide', f !== 'all' && c.dataset.cat !== f));
-  }));
 
-  /* ---------- roster ---------- */
-  const roster = $('#roster');
-  FX.forEach((f, i) => {
-    if (!f.cr || f.cr === 'fire') return;
-    const c = el('div', 'cr reveal', `<div class="pose"><img class="idle" src="creatures/${f.cr}.webp" alt="" loading="lazy"><img class="cast" src="creatures/${f.cr}_cast.webp" alt="" loading="lazy" onerror="this.remove()"></div><span>${f.t}</span>`);
-    c.title = 'Hover: cast pose · Click: play the power';
-    c.addEventListener('click', () => goArena(i));
-    roster.appendChild(c);
-  });
+  /* ---------- process: Volcano Eruption case study ---------- */
+  const RAMP = ['#fff3c4', '#ffc24a', '#ff7a22', '#a8261c', '#3b3636'];
+  const GANTT = [['Crater glow', [[0.03, 0.5]]], ['Lava column', [[0.3, 0.8]]], ['Eruption smoke', [[0.32, 1.22]]], ['Bombs up', [[0.36, 0.86]]],
+    ['Bomb falls', [[0.63, 0.85], [0.83, 1.05], [1.08, 1.3]]], ['Blasts + flash', [[0.85, 1.27], [1.05, 1.47], [1.3, 1.9]]], ['Ground cracks', [[0.85, 2.8]]], ['Finisher smoke', [[1.35, 2.8]]]];
+  const gantt = () => '<div class="gantt">' + GANTT.map(([n, segs]) => `<div class="g-row"><span>${n}</span><div class="g-track">${segs.map(([a, b], k) => `<i class="${n.startsWith('Blasts') && k === 2 ? 'big' : ''}" style="left:${a / 2.8 * 100}%;width:${(b - a) / 2.8 * 100}%"></i>`).join('')}</div></div>`).join('')
+    + `<div class="g-row g-axis"><span></span><div class="g-track">${[0.85, 1.05, 1.3].map(h => `<em style="left:${h / 2.8 * 100}%">${h}s</em>`).join('')}</div></div></div>`;
+  const ba = (k, cap) => `<figure class="ba"><div class="ba-box"><img src="process/after_${k}.webp" alt="After"><div class="ba-before"><img src="process/before_${k}.webp" alt="Before"></div><input type="range" min="0" max="100" value="50" aria-label="Before and after"><span class="ba-h"></span><em class="ba-l">Before</em><em class="ba-r">After</em></div><figcaption>${cap}</figcaption></figure>`;
+  const STEPS = [
+    { t: 'Brief', lead: 'What does the player need to know?', list: ['Ultimate · fire / earth · 3 hits, the last one biggest', 'Footprint: the target + a splash around it', 'Phone camera, side view, read at a glance', 'Budget: ≤ 16 draw calls, ≤ 160 particles'], with: ['Game designer', 'Art director'],
+      art: () => `<div class="brief"><div class="bf-top"><span>ABILITY BRIEF</span><b>VFX-20</b></div><h4>Volcano Eruption</h4><dl><dt>Type</dt><dd>Ultimate · barrage + finisher</dd><dt>Element</dt><dd>Fire / earth</dd><dt>Hits</dt><dd>3 · small, small, BIG</dd><dt>Footprint</dt><dd>Single target + splash</dd><dt>Status</dt><dd>Burn, 1 s</dd><dt>Camera</dt><dd>Side view · mobile</dd><dt>Budget</dt><dd>16 draws · 160 particles</dd></dl><p class="bf-q">Intent: the shell is the volcano. The finisher should feel like the ground gives way.</p></div>` },
+    { t: 'Story & sketch', lead: 'Write it as a story, then thumbnail it in pencil. Effect only.', list: ['1 Anticipation: the crater glows', '2 Launch: lava column, three bombs arc out', '3 Hits: small, small', '4 Finisher: BIG blast, shock ring, cooling crack'], with: ['Animator', 'Game designer'],
+      art: () => `<figure class="sketch"><img src="process/storyboard.webp" alt="Pencil storyboard of the eruption in four panels"><span class="sk sk1">1 · Anticipation</span><span class="sk sk2">2 · Launch</span><span class="sk sk3">3 · Hits</span><span class="sk sk4">4 · Finisher</span></figure>` },
+    { t: 'Plan the six', lead: 'Every principle gets a decision before any particle exists.', list: ['Timings in frames, not feelings', 'One ramp for the whole effect', 'Value budget: white only at impacts'], with: ['Art director', 'Lead VFX'],
+      art: () => `<div class="plan">${[['Gameplay', '3 hits; the finisher owns the frame'], ['Shape', 'Vertical column · round blasts · flat crack'], ['Value', 'White-yellow only at the three impacts'], ['Colour', `<span class="ramp">${RAMP.map(c => `<i style="background:${c}"></i>`).join('')}</span>`], ['Timing', '@60 fps: 51 · 63 · 78 · hit stop 6 f'], ['Composition', 'Crab → sky → target; crab never covered']].map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>` },
+    { t: 'Shapes & textures', lead: 'Design the shapes, then paint them into flipbooks.', list: ['Explosion silhouettes: small, medium, big', '2×2 painted atlases, 1024 px', 'Dissolve masks: grow from the ground, erode to smoke'], with: ['Concept artist', 'Technical artist'],
+      art: () => `<div class="shapes"><img class="sh-main" src="process/shapes.webp" alt="Pencil shape and colour exploration"><div class="sh-atl"><figure><img src="process/atlas_erupt.webp" alt=""><figcaption>T_FB_Erupt</figcaption></figure><figure><img src="process/atlas_erupt2.webp" alt=""><figcaption>T_FB_Erupt2</figcaption></figure></div></div>` },
+    { t: 'Build in layers', lead: 'Blockout the primary shape and timing first, then layer.', list: ['25 emitters, all generated by a C# builder', 'World reacts: hit stop 0.1 s, shake, burn status', 'Every layer enters and leaves through the shader'], with: ['Technical artist', 'Animator', 'Gameplay programmer'],
+      art: () => `<div class="build"><p class="art-cap">Layer timing (s) · markers = hits</p>${gantt()}</div>` },
+    { t: 'Review & iterate', lead: 'Capture in slow motion from the game camera. Fix the biggest gap.', list: ['Stills + motion around every hit', 'Column too thin → 1.4 × 2.6 m', 'Smoke drifted off as a dark blob → kept low and slow'], with: ['Art director', 'VFX team'],
+      art: () => `<div class="iter">${ba(1, 'Lava column · 0.5 s')}${ba(2, 'Crater smoke · 0.8 s')}</div>` },
+    { t: 'Optimise & ship', lead: 'Keep the look, cut the cost. Then hand it to the game.', list: ['6 materials from 2 painted atlases', 'Peak 16 draw calls: on budget, flagged if it grows', 'Pooled prefab, triggered by the ability event'], with: ['Gameplay programmer', 'QA'],
+      art: () => `<div class="ship"><video src="clips/20.mp4" poster="posters/20.webp" autoplay muted loop playsinline></video><div class="ship-cells"><div><b>16</b><span>peak draws</span></div><div><b>93</b><span>peak particles</span></div><div><b>6</b><span>materials</span></div><div><b>25</b><span>emitters</span></div></div><p class="perf-note">Unity editor audit, not yet profiled on a device.</p></div>` },
+  ];
+  const ps = $('#procSteps'); let pCur = 0;
+  STEPS.forEach((s, k) => { const li = el('li', '', `<button><span>${String(k + 1).padStart(2, '0')}</span>${s.t}</button>`); li.querySelector('button').addEventListener('click', () => showStep(k)); ps.appendChild(li); });
+  function showStep(k) {
+    pCur = (k + STEPS.length) % STEPS.length; const s = STEPS[pCur];
+    ps.querySelectorAll('li').forEach((li, j) => { li.classList.toggle('active', j === pCur); li.classList.toggle('done', j < pCur); });
+    ps.style.setProperty('--p', pCur / (STEPS.length - 1));
+    $('#procN').textContent = `Step ${pCur + 1} of ${STEPS.length}`;
+    $('#procT').textContent = s.t; $('#procLead').textContent = s.lead;
+    $('#procList').innerHTML = s.list.map(x => `<li>${x}</li>`).join('');
+    $('#procWith').innerHTML = s.with.map(x => `<span>${x}</span>`).join('');
+    const art = $('#procArt'); art.classList.remove('show'); art.innerHTML = s.art(); void art.offsetWidth; art.classList.add('show');
+    art.querySelectorAll('.ba-box').forEach(b => { const r = b.querySelector('input'), f = () => { b.style.setProperty('--x', r.value + '%'); }; r.addEventListener('input', f); f(); });
+  }
+  $('#procPrev').addEventListener('click', () => showStep(pCur - 1));
+  $('#procNext').addEventListener('click', () => showStep(pCur + 1));
+  showStep(0);
 
   /* ---------- reveal on scroll ---------- */
   const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }), { threshold: .12 });

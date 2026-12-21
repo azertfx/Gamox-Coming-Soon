@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="vfx.css">
+  <link rel="stylesheet" href="vfx.css?v=6">
 </head>
 <body>
 <canvas id="sparks" aria-hidden="true"></canvas>
@@ -24,7 +24,7 @@
     <a href="#arena">Arena</a>
     <a href="#principles">Principles</a>
     <a href="#mobile">Mobile</a>
-    <a href="#all">All effects</a>
+    <a href="#process">Process</a>
     <a class="btn btn-small" href="../#contact">Contact</a>
   </nav>
 </header>
@@ -45,7 +45,7 @@
     </div>
     <ul class="stats" id="heroStats">
       <li><b>20</b><span>effects</span></li>
-      <li><b>18</b><span>new creatures, one per power</span></li>
+      <li><b>6</b><span>VFX principles checked on every effect</span></li>
       <li><b>~13</b><span>avg peak draw calls</span></li>
       <li><b>1</b><span>shared dissolve shader · URP + Built-in</span></li>
     </ul>
@@ -126,11 +126,35 @@
 <section class="section section-alt" id="principles">
   <div class="wrap">
     <div class="section-head">
-      <p class="kicker">Principles</p>
-      <h2>Every effect is checked against six rules.</h2>
-      <p class="section-lead">Hover a card to see the rule in a real effect.</p>
+      <p class="kicker">The six principles</p>
+      <h2>Gameplay, shape, value, colour, timing, composition.</h2>
+      <p class="section-lead">The words an art lead reviews with. Each one measured on a real frame from the game.</p>
     </div>
-    <div class="principles" id="principlesGrid"></div>
+    <div class="lens-grid">
+      <ol class="lens-tabs" id="lensTabs" role="tablist"></ol>
+      <div class="lens-view">
+        <div class="lens-stage" id="lensStage">
+          <img class="lens-base" id="lensBase" alt="">
+          <div class="lens-layer" id="lensLayer"><img id="lensImg" alt=""></div>
+          <svg class="lens-svg" id="lensSvg" viewBox="0 0 960 540" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div class="lens-chart" id="lensChart"></div>
+          <input class="lens-range" id="lensRange" type="range" min="0" max="100" value="50" aria-label="Compare the frame with the lens">
+          <div class="lens-handle" id="lensHandle"><span>⟷</span></div>
+          <span class="lens-tag lens-tag-l" id="lensTagL">Game frame</span>
+          <span class="lens-tag lens-tag-r" id="lensTagR">Lens</span>
+        </div>
+        <div class="lens-info">
+          <div class="lens-copy">
+            <p class="lens-rule" id="lensRule"></p>
+            <ul class="lens-how" id="lensHow"></ul>
+          </div>
+          <div class="lens-side">
+            <div class="lens-swatches" id="lensSwatches"></div>
+            <button class="lens-fx" id="lensFx">▶ <span></span></button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -143,68 +167,55 @@
     </div>
     <div class="mobile-grid">
       <div class="chart-card">
-        <div class="chart-head"><b>Peak draw calls per effect</b><span><i class="lg-ok"></i>in budget <i class="lg-over"></i>flagged for an optimisation pass</span></div>
+        <div class="chart-head"><b>Peak draw calls per effect</b><span><i class="lg-ok"></i>in budget <i class="lg-over"></i>flagged for an optimisation pass <i class="lg-line"></i>budget 16</span></div>
         <div class="bars" id="drawBars"></div>
-        <p class="perf-note">Budget line: 16 draw calls. Unity editor audit, not yet profiled on a device.</p>
+        <p class="perf-note">Unity editor audit, not yet profiled on a device. Click a bar to play the effect.</p>
       </div>
-      <ul class="tech">
-        <li><b>Particle System first</b><span>Shuriken for everything; shaders only where particles can't make the look.</span></li>
-        <li><b>One dissolve shader</b><span>Reveal / erode / flow masks driven per particle. URP and Built-in SubShaders.</span></li>
-        <li><b>Painted 2×2 flipbooks</b><span>1024 atlases, many effects share textures and materials.</span></li>
-        <li><b>Hard caps, no costly modules</b><span>Small max-particle caps, no collision or lights; fake bounces with curves.</span></li>
-        <li><b>Alpha body + additive core</b><span>Shapes survive bright skies without leaning on bloom.</span></li>
-        <li><b>Pooled, code-built prefabs</b><span>C# builders regenerate every effect: one change, every prefab updated.</span></li>
-      </ul>
+      <div class="reuse-card">
+        <p class="reuse-kicker">Reuse first</p>
+        <h3>Build once, vary many.</h3>
+        <p class="reuse-lead">Shared materials across the library: fewer state changes, one texture in memory.</p>
+        <div class="reuse-rows" id="reuseRows"></div>
+        <p class="reuse-sub">Inspector-ready: every layer is a plain Particle System + one dissolve material. Artists retint, resize and retime without code.</p>
+        <div class="knobs">
+          <span>Hot colour</span><span>Glow colour</span><span>Dissolve axis</span><span>Ragged edge</span><span>Flow speed</span><span>Boost</span><span>Scale</span><span>Timing</span>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
-
-<!-- ALL EFFECTS -->
-<section class="section section-alt" id="all">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="kicker">Library</p>
-      <h2>All effects</h2>
-    </div>
-    <div class="filters" id="filters">
-      <button class="flt active" data-f="all">All</button>
-      <button class="flt" data-f="attack">Attacks</button>
-      <button class="flt" data-f="ult">Ultimates</button>
-      <button class="flt" data-f="support">Defence & buffs</button>
-      <button class="flt" data-f="ui">UI & meta</button>
-    </div>
-    <div class="cards" id="cards"></div>
+    <ul class="tech">
+      <li><b>Particle System first</b><span>Shuriken for everything; shaders only where particles can't make the look.</span></li>
+      <li><b>One dissolve shader</b><span>Reveal, erode and flow masks per particle. URP + Built-in SubShaders.</span></li>
+      <li><b>Painted 2×2 flipbooks</b><span>1024 atlases: one texture feeds up to four materials.</span></li>
+      <li><b>Hard caps, no costly modules</b><span>Small max-particle caps, no collision or lights; bounces faked with curves.</span></li>
+      <li><b>Alpha body + additive core</b><span>Shapes survive bright skies without leaning on bloom.</span></li>
+      <li><b>Pooled, code-built prefabs</b><span>C# builders regenerate every effect: one change, every prefab updated.</span></li>
+    </ul>
   </div>
 </section>
 
 <!-- PROCESS -->
-<section class="section" id="process">
+<section class="section section-alt" id="process">
   <div class="wrap">
     <div class="section-head">
-      <p class="kicker">Process</p>
+      <p class="kicker">Process · case study</p>
       <h2>From brief to shippable, frame by frame.</h2>
+      <p class="section-lead">One effect, start to finish: <b>Volcano Eruption</b>. Built with the team, not around it.</p>
     </div>
-    <ol class="steps">
-      <li><b>Brief</b><span>Event or process, footprint, weight, camera.</span></li>
-      <li><b>Reference</b><span>Two shipped effects broken down at contact, +2, +6 frames, end.</span></li>
-      <li><b>Blockout</b><span>Primary shape and timing from the game camera.</span></li>
-      <li><b>Build in passes</b><span>Colour ramp, secondary, world reaction, residue, polish.</span></li>
-      <li><b>Review</b><span>Slow-motion captures, stills + motion, fix the biggest gap.</span></li>
-      <li><b>Budget</b><span>Audit draws, caps, materials. Optimise without cutting the look.</span></li>
-    </ol>
-    <p class="ai-note">AI-assisted pipeline: I direct the art and review every frame; Claude Code builds through the Unity editor, and Codex paints the original textures and creatures.</p>
-  </div>
-</section>
-
-<!-- CREATURES -->
-<section class="section section-alt" id="creatures">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="kicker">Cast</p>
-      <h2>One new creature per power.</h2>
-      <p class="section-lead">Each has an idle and a cast pose, so the effect and the character tell one story.</p>
+    <div class="proc">
+      <ol class="proc-steps" id="procSteps"></ol>
+      <div class="proc-panel" id="procPanel">
+        <div class="proc-copy">
+          <p class="proc-n" id="procN"></p>
+          <h3 id="procT"></h3>
+          <p class="proc-lead" id="procLead"></p>
+          <ul class="proc-list" id="procList"></ul>
+          <div class="proc-with"><span>Hand-off with</span><div id="procWith"></div></div>
+          <div class="proc-nav"><button class="ctl" id="procPrev" aria-label="Previous step">⟨</button><button class="ctl" id="procNext" aria-label="Next step">⟩</button></div>
+        </div>
+        <div class="proc-art" id="procArt"></div>
+      </div>
     </div>
-    <div class="roster" id="roster"></div>
+    <p class="ai-note">AI-assisted pipeline: I direct the art and review every frame. Claude Code builds through the Unity editor; Codex paints the textures, the sketches and the stand-in characters.</p>
   </div>
 </section>
 
@@ -223,6 +234,6 @@
 
 <footer class="footer"><div class="wrap">© Abderrahim Nabaoui · Original effects, creatures and textures. No assets from other games.</div></footer>
 
-<script src="vfx.js"></script>
+<script src="vfx.js?v=6"></script>
 </body>
 </html>
