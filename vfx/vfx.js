@@ -1,4 +1,4 @@
-/* VFX page: arena player, six-principle lenses, budgets + reuse, process case study, cursor sparks. No framework. */
+/* VFX page: arena player, six-principle lenses, process case study, cursor sparks. No framework. */
 (() => {
   const FPS = 30, PRE = 0.3, TAIL = 0.35;
   const DRAW_BUDGET = 16, PART_BUDGET = 160;
@@ -141,10 +141,10 @@
   /* ---------- six principles: lens viewer ---------- */
   const PR = [
     { t: 'Gameplay', rule: 'Effects exist to tell the player something. Beauty comes second.', how: ['Visual footprint = hitbox', 'The wind-up reads before the hit', 'Damage, heal, control: one signature each'], fx: 2, mode: 'svg', base: 'lens/gameplay.webp', tag: 'Footprint' },
-    { t: 'Shape', rule: 'One readable silhouette, built from big, medium and small shapes.', how: ['Squint test at phone size', 'Shapes follow the force; every end tapers', 'No twins, no even spacing'], fx: 0, mode: 'wipe', base: 'lens/shape.webp', lens: 'lens/shape_sil.webp', tag: 'Silhouette' },
-    { t: 'Value', rule: 'Light against dark decides what reads, before any colour.', how: ['Brightest value only at the focus', 'Dark core + white rim hold on a bright sky', 'Checked in greyscale first'], fx: 12, mode: 'wipe', base: 'lens/value.webp', lens: 'lens/value_post.webp', tag: '5 value steps' },
-    { t: 'Colour', rule: 'Hot core, saturated body, darker edge. Colour says what it is.', how: ['The element reads before it lands', 'One accent hue: cosmic purple against fire', 'Alpha body, no bloom crutch on bright skies'], fx: 7, mode: 'wipe', base: 'lens/colour.webp', lens: 'lens/colour_cut.webp', tag: 'Effect pixels only' },
-    { t: 'Timing', rule: 'Fast in, short hold, slow and uneven out.', how: ['Anticipation → impact → dissipation', 'Rhythm: small, small, BIG', 'Hit stop 0.1 s + shake on the finisher'], fx: 19, mode: 'chart', tag: 'Measured brightness per frame' },
+    { t: 'Shape', rule: 'One readable silhouette, built from big, medium and small shapes.', how: ['Primary shape reads in one frame', 'Secondary shapes support, never compete', 'Every end tapers; no twins, no even spacing'], fx: 0, mode: 'wipe', base: 'lens/shape.webp', lens: 'lens/shape_sil.webp', tag: 'Silhouette · primary + secondary' },
+    { t: 'Value', rule: 'The world sits in the mid values. The effect owns the extremes.', how: ['Brightest and darkest values only on the power', 'Dark core + bright rim hold on a bright sky', 'Checked in greyscale before colour'], fx: 12, mode: 'wipe', base: 'lens/value.webp', lens: 'lens/value_post.webp', tag: 'Greyscale read' },
+    { t: 'Colour', rule: 'Hot core, saturated body, darker edge. Colour says what it is.', how: ['Saturation spent on the power, not the world', 'One accent hue: cosmic purple against fire', 'Alpha body, no bloom crutch on bright skies'], fx: 7, mode: 'wipe', base: 'lens/colour.webp', lens: 'lens/colour_cut.webp', tag: 'Colour on the power only' },
+    { t: 'Timing', rule: 'Fast in, short hold, slow and uneven out.', how: ['Anticipation tells the player it is coming', 'The peak snaps, then holds a few frames', 'Energy leaves first, residue lingers'], fx: 19, mode: 'chart', tag: 'Energy over time' },
     { t: 'Composition', rule: 'Lead the eye. Never bury the characters.', how: ['Eye path: caster → sky → target', 'Focus off-centre, on the target side', 'Faces stay clear of the brightest layer'], fx: 1, mode: 'svg', base: 'lens/composition.webp', tag: 'Eye path' },
   ];
   const stage = $('#lensStage'), lBase = $('#lensBase'), lLayer = $('#lensLayer'), lImg = $('#lensImg'), lSvg = $('#lensSvg'), lChart = $('#lensChart');
@@ -183,26 +183,37 @@
       label(160, 430, '1 · Caster stays clear'); label(X - 120, 36, '2 · Sky beat', 'end'); label(X, Y + 98, '3 · Impact focus');
     }
   }
+  let tcAnim = 0;
   function drawChart() {
-    if (!LD) return;
-    const c = LD.timing.curve, n = c.length, fps = LD.timing.fps, pre = LD.timing.pre, W = 960, H = 330, padL = 40, padR = 20, top = 58;
-    const x = i => padL + (W - padL - padR) * i / (n - 1), y = v => top + (H - top - 26) * (1 - v), tx = t => x((pre + t) * fps);
-    const beats = LD.timing.beats, end = beats[2] + 0.45;
-    let pts = c.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
-    const lab = ['1', '2', 'BIG'];
-    let s = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="tc-svg">
-      <rect x="${tx(0)}" y="${top}" width="${tx(beats[0]) - tx(0)}" height="${H - top - 26}" class="tc-ant"/>
-      <rect x="${tx(beats[0])}" y="${top}" width="${tx(end) - tx(beats[0])}" height="${H - top - 26}" class="tc-hit"/>
-      <rect x="${tx(end)}" y="${top}" width="${x(n - 1) - tx(end)}" height="${H - top - 26}" class="tc-dis"/>
-      <text x="${(tx(0) + tx(beats[0])) / 2}" y="44" class="tc-ph">Anticipation</text>
-      <text x="${(tx(beats[0]) + tx(end)) / 2}" y="44" class="tc-ph">Small · small · BIG</text>
-      <text x="${(tx(end) + x(n - 1)) / 2}" y="44" class="tc-ph">Dissipation</text>
-      <polygon points="${x(0)},${y(0)} ${pts} ${x(n - 1)},${y(0)}" class="tc-area"/>
-      <polyline points="${pts}" class="tc-line"/>`;
-    beats.forEach((b, k) => { s += `<line x1="${tx(b)}" x2="${tx(b)}" y1="${top}" y2="${H - 26}" class="tc-beat${k === 2 ? ' big' : ''}"/><text x="${tx(b)}" y="${H - 32}" text-anchor="middle" class="tc-bl${k === 2 ? ' big' : ''}">${lab[k]}</text>`; });
-    for (let t = 0; t <= 3; t += 0.5) s += `<text x="${tx(t)}" y="${H - 6}" class="tc-ax">${t.toFixed(1)}s</text>`;
-    s += '</svg><div class="tc-thumbs">' + [0.15, 0.5, 0.87, 1.07, 1.33, 2.4].map((t, k) => `<figure><img src="lens/timing_t${k + 1}.webp" alt="" loading="lazy"><figcaption>${t.toFixed(2)} s</figcaption></figure>`).join('') + '</div>';
-    lChart.innerHTML = s;
+    // an idealised energy curve, not data: ease in, snap to the peak, short hold, long uneven ease out
+    const D = 'M60,432 C170,432 250,424 300,388 C328,368 338,150 362,122 C378,104 404,106 428,124 C470,156 520,330 600,384 C690,430 800,432 900,434';
+    lChart.innerHTML = `<svg viewBox="0 0 960 540" class="tc-svg" aria-label="Energy over time: anticipation, impact, dissipation">
+      <defs><linearGradient id="tcg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff6b4a" stop-opacity=".45"/><stop offset="1" stop-color="#ff6b4a" stop-opacity="0"/></linearGradient></defs>
+      <rect x="300" y="70" width="128" height="372" class="tc-hit"/>
+      <line x1="60" y1="442" x2="908" y2="442" class="tc-axis"/>
+      <path d="M60,432 L362,122 L900,434" class="tc-lin"/>
+      <text x="700" y="250" class="tc-note">Linear reads weak</text>
+      <path d="${D} L900,442 L60,442 Z" fill="url(#tcg)"/>
+      <path d="${D}" class="tc-line" id="tcPath"/>
+      <line id="tcHead" x1="60" x2="60" y1="70" y2="442" class="tc-head"/>
+      <circle id="tcDot" r="9" class="tc-dot"/>
+      <text x="180" y="482" class="tc-ph">Anticipation</text><text x="180" y="506" class="tc-ez">ease in</text>
+      <text x="364" y="482" class="tc-ph hot">Impact</text><text x="364" y="506" class="tc-ez">snap + hold</text>
+      <text x="664" y="482" class="tc-ph">Dissipation</text><text x="664" y="506" class="tc-ez">long, uneven ease out</text>
+      <text x="908" y="462" class="tc-ax" text-anchor="end">time →</text>
+    </svg>`;
+    const path = lChart.querySelector('#tcPath'), dot = lChart.querySelector('#tcDot'), head = lChart.querySelector('#tcHead');
+    const L = path.getTotalLength(), lut = [];
+    for (let s = 0; s <= 400; s++) { const p = path.getPointAtLength(L * s / 400); lut.push([p.x, p.y]); }
+    const yAt = x => { let k = 1; while (k < lut.length - 1 && lut[k][0] < x) k++; const [x0, y0] = lut[k - 1], [x1, y1] = lut[k]; return y0 + (y1 - y0) * ((x - x0) / ((x1 - x0) || 1)); };
+    cancelAnimationFrame(tcAnim); const t0 = performance.now();
+    const go = now => {
+      if (stage.dataset.mode !== 'chart') return;
+      const u = ((now - t0) / 3200) % 1, x = 60 + 840 * u, y = yAt(x);
+      dot.setAttribute('cx', x); dot.setAttribute('cy', y); head.setAttribute('x1', x); head.setAttribute('x2', x);
+      tcAnim = requestAnimationFrame(go);
+    };
+    tcAnim = requestAnimationFrame(go);
   }
   function showPr(k) {
     prCur = k; const p = PR[k], f = FX[p.fx];
@@ -214,8 +225,8 @@
     $('#lensTagR').textContent = p.tag;
     const sw = $('#lensSwatches');
     if (k === 3 && LD) {
-      const cs = LD.colour.filter(c => c.pct >= 5);
-      sw.innerHTML = '<span class="sw-cap">Measured from the frame · core → edge</span><div class="sw-row">' + cs.map(c => `<i style="background:${c.hex}" title="${c.hex} · ${c.pct}%"></i>`).join('') + '</div>';
+      const fire = LD.colour.filter(c => c.role !== 'accent'), acc = LD.colour.filter(c => c.role === 'accent');
+      sw.innerHTML = '<span class="sw-cap">Sampled from the effect · core → edge + accent</span><div class="sw-row">' + fire.map(c => `<i style="background:${c.hex}" title="${c.hex}"></i>`).join('') + '<b class="sw-gap"></b>' + acc.map(c => `<i style="background:${c.hex}" title="${c.hex} · accent"></i>`).join('') + '</div>';
     } else sw.innerHTML = `<span class="sw-cap">Example</span><b class="sw-fx">${f.n} · ${f.t}</b>`;
     if (p.mode === 'chart') { drawChart(); lSvg.innerHTML = ''; }
     else {
@@ -235,33 +246,6 @@
   stage.addEventListener('pointerdown', () => { prAuto = false; clearTimeout(prTimer); });
   showPr(0);
 
-  /* ---------- draw-call chart ---------- */
-  const bars = $('#drawBars'), maxD = 22;
-  bars.style.setProperty('--n', FX.length);
-  const budget = el('div', 'budget'); budget.style.bottom = `calc(21px + (100% - 41px) * ${DRAW_BUDGET / maxD})`;
-  bars.appendChild(budget);
-  FX.forEach((f, i) => {
-    const b = el('div', 'bar' + (f.draws > DRAW_BUDGET ? ' over' : ''), `<b>${f.draws}</b><i data-h="${f.draws / maxD}"></i><small>${f.n}</small>`);
-    b.title = `${f.t}: ${f.draws} draw calls`;
-    b.addEventListener('click', () => goArena(i));
-    bars.appendChild(b);
-  });
-  new IntersectionObserver((es, ob) => { es.forEach(e => { if (e.isIntersecting) { bars.querySelectorAll('i').forEach(i => i.style.height = `calc((100% - 41px) * ${i.dataset.h})`); ob.disconnect(); } }); }, { threshold: .3 }).observe(bars);
-
-  /* ---------- reuse: shared materials (from the C# builders) ---------- */
-  const REUSE = [
-    { m: 'M_Dis_Rocks', d: 'debris', fx: [5, 7, 12, 17] },
-    { m: 'M_Dis_PowerMatter', d: 'sparks & bits', fx: [11, 13, 17] },
-    { m: 'M_Dis_LootLight', d: 'reward glow', fx: [13, 14, 15] },
-    { m: 'T_FB_SoftRibbon', d: 'trail texture', fx: [2, 3] },
-  ];
-  const rr = $('#reuseRows');
-  REUSE.forEach(r => {
-    const row = el('div', 'reuse-row', `<div class="rr-m"><code>${r.m}</code><span>${r.d}</span></div><div class="rr-fx"></div><b class="rr-n">×${r.fx.length}</b>`);
-    r.fx.forEach(i => { const b = el('button', 'rr-chip', `<img src="${FX[i].poster}" alt=""><span>${FX[i].n}</span>`); b.title = FX[i].t; b.addEventListener('click', () => goArena(i)); row.querySelector('.rr-fx').appendChild(b); });
-    rr.appendChild(row);
-  });
-
   /* ---------- process: Volcano Eruption case study ---------- */
   const RAMP = ['#fff3c4', '#ffc24a', '#ff7a22', '#a8261c', '#3b3636'];
   const GANTT = [['Crater glow', [[0.03, 0.5]]], ['Lava column', [[0.3, 0.8]]], ['Eruption smoke', [[0.32, 1.22]]], ['Bombs up', [[0.36, 0.86]]],
@@ -280,7 +264,7 @@
       art: () => `<div class="shapes"><img class="sh-main" src="process/shapes.webp" alt="Pencil shape and colour exploration"><div class="sh-atl"><figure><img src="process/atlas_erupt.webp" alt=""><figcaption>T_FB_Erupt</figcaption></figure><figure><img src="process/atlas_erupt2.webp" alt=""><figcaption>T_FB_Erupt2</figcaption></figure></div></div>` },
     { t: 'Build in layers', lead: 'Blockout the primary shape and timing first, then layer.', list: ['25 emitters, all generated by a C# builder', 'World reacts: hit stop 0.1 s, shake, burn status', 'Every layer enters and leaves through the shader'], with: ['Technical artist', 'Animator', 'Gameplay programmer'],
       art: () => `<div class="build"><p class="art-cap">Layer timing (s) · markers = hits</p>${gantt()}</div>` },
-    { t: 'Review & iterate', lead: 'Capture in slow motion from the game camera. Fix the biggest gap.', list: ['Stills + motion around every hit', 'Column too thin → 1.4 × 2.6 m', 'Smoke drifted off as a dark blob → kept low and slow'], with: ['Art director', 'VFX team'],
+    { t: 'Review & iterate', lead: 'Capture in slow motion from the game camera. Fix the biggest gap.', list: ['Stills + motion around every hit', 'Column too thin, off the crater → wider, centred in the hole', 'Smoke drifted off as a dark blob → kept low and slow'], with: ['Art director', 'VFX team'],
       art: () => `<div class="iter">${ba(1, 'Lava column · 0.5 s')}${ba(2, 'Crater smoke · 0.8 s')}</div>` },
     { t: 'Optimise & ship', lead: 'Keep the look, cut the cost. Then hand it to the game.', list: ['6 materials from 2 painted atlases', 'Peak 16 draw calls: on budget, flagged if it grows', 'Pooled prefab, triggered by the ability event'], with: ['Gameplay programmer', 'QA'],
       art: () => `<div class="ship"><video src="clips/20.mp4" poster="posters/20.webp" autoplay muted loop playsinline></video><div class="ship-cells"><div><b>16</b><span>peak draws</span></div><div><b>93</b><span>peak particles</span></div><div><b>6</b><span>materials</span></div><div><b>25</b><span>emitters</span></div></div><p class="perf-note">Unity editor audit, not yet profiled on a device.</p></div>` },

@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="vfx.css?v=6">
+  <link rel="stylesheet" href="vfx.css?v=10">
 </head>
 <body>
 <canvas id="sparks" aria-hidden="true"></canvas>
@@ -23,7 +23,6 @@
   <nav class="nav-links">
     <a href="#arena">Arena</a>
     <a href="#principles">Principles</a>
-    <a href="#mobile">Mobile</a>
     <a href="#process">Process</a>
     <a class="btn btn-small" href="../#contact">Contact</a>
   </nav>
@@ -41,7 +40,7 @@
     <p class="lead">Stylized VFX for a casual creature battler. Every clip is captured from the game camera.</p>
     <div class="hero-cta">
       <a class="btn" href="#arena">Play the effects</a>
-      <a class="btn btn-ghost" href="#mobile">Mobile budgets</a>
+      <a class="btn btn-ghost" href="#process">See the process</a>
     </div>
     <ul class="stats" id="heroStats">
       <li><b>20</b><span>effects</span></li>
@@ -128,7 +127,7 @@
     <div class="section-head">
       <p class="kicker">The six principles</p>
       <h2>Gameplay, shape, value, colour, timing, composition.</h2>
-      <p class="section-lead">The words an art lead reviews with. Each one measured on a real frame from the game.</p>
+      <p class="section-lead">The words an art lead reviews with, as Riot's League of Legends VFX style guide breaks them down. Shown on real frames from the game.</p>
     </div>
     <div class="lens-grid">
       <ol class="lens-tabs" id="lensTabs" role="tablist"></ol>
@@ -155,41 +154,6 @@
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- MOBILE -->
-<section class="section" id="mobile">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="kicker">Built for phones</p>
-      <h2>Look first. Then make it cheap without losing the look.</h2>
-    </div>
-    <div class="mobile-grid">
-      <div class="chart-card">
-        <div class="chart-head"><b>Peak draw calls per effect</b><span><i class="lg-ok"></i>in budget <i class="lg-over"></i>flagged for an optimisation pass <i class="lg-line"></i>budget 16</span></div>
-        <div class="bars" id="drawBars"></div>
-        <p class="perf-note">Unity editor audit, not yet profiled on a device. Click a bar to play the effect.</p>
-      </div>
-      <div class="reuse-card">
-        <p class="reuse-kicker">Reuse first</p>
-        <h3>Build once, vary many.</h3>
-        <p class="reuse-lead">Shared materials across the library: fewer state changes, one texture in memory.</p>
-        <div class="reuse-rows" id="reuseRows"></div>
-        <p class="reuse-sub">Inspector-ready: every layer is a plain Particle System + one dissolve material. Artists retint, resize and retime without code.</p>
-        <div class="knobs">
-          <span>Hot colour</span><span>Glow colour</span><span>Dissolve axis</span><span>Ragged edge</span><span>Flow speed</span><span>Boost</span><span>Scale</span><span>Timing</span>
-        </div>
-      </div>
-    </div>
-    <ul class="tech">
-      <li><b>Particle System first</b><span>Shuriken for everything; shaders only where particles can't make the look.</span></li>
-      <li><b>One dissolve shader</b><span>Reveal, erode and flow masks per particle. URP + Built-in SubShaders.</span></li>
-      <li><b>Painted 2×2 flipbooks</b><span>1024 atlases: one texture feeds up to four materials.</span></li>
-      <li><b>Hard caps, no costly modules</b><span>Small max-particle caps, no collision or lights; bounces faked with curves.</span></li>
-      <li><b>Alpha body + additive core</b><span>Shapes survive bright skies without leaning on bloom.</span></li>
-      <li><b>Pooled, code-built prefabs</b><span>C# builders regenerate every effect: one change, every prefab updated.</span></li>
-    </ul>
   </div>
 </section>
 
@@ -234,6 +198,6 @@
 
 <footer class="footer"><div class="wrap">© Abderrahim Nabaoui · Original effects, creatures and textures. No assets from other games.</div></footer>
 
-<script src="vfx.js?v=6"></script>
+<script src="vfx.js?v=9"></script>
 </body>
 </html>

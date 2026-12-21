@@ -191,7 +191,7 @@ button{font:inherit;color:inherit}
 .lens-handle span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:16px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 .lens-tag{position:absolute;top:12px;z-index:2;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(10,12,20,.7);backdrop-filter:blur(6px);pointer-events:none}
 .lens-tag-l{left:12px}.lens-tag-r{right:12px;color:var(--cyan)}
-.lens-chart{display:none;flex-direction:column;padding:12px 14px 12px;background:radial-gradient(ellipse at 50% 0%,#1a1f2d,#0d0f16 70%)}
+.lens-chart{display:none;flex-direction:column;padding:0;background:radial-gradient(ellipse at 50% 0%,#1a1f2d,#0d0f16 70%)}
 .lens-stage[data-mode=svg] .lens-layer,.lens-stage[data-mode=svg] .lens-range,.lens-stage[data-mode=svg] .lens-handle{display:none}
 .lens-stage[data-mode=chart]>img,.lens-stage[data-mode=chart] .lens-layer,.lens-stage[data-mode=chart] .lens-range,.lens-stage[data-mode=chart] .lens-handle,.lens-stage[data-mode=chart] .lens-svg,.lens-stage[data-mode=chart] .lens-tag-l{display:none}
 .lens-stage[data-mode=chart] .lens-chart{display:flex}
@@ -206,17 +206,18 @@ button{font:inherit;color:inherit}
 .sv-safe{fill:rgba(143,227,195,.12);stroke:#8fe3c3;stroke-width:2.5;stroke-dasharray:4 6}
 @keyframes dash{to{stroke-dashoffset:-34}}
 @keyframes pulse{50%{transform:scale(1.08);opacity:.7}}
-.tc-svg{width:100%;flex:1;min-height:0}
-.tc-ant{fill:rgba(111,227,255,.07)}.tc-hit{fill:rgba(255,107,74,.1)}.tc-dis{fill:rgba(198,179,255,.06)}
-.tc-ph{font:600 13px var(--body);fill:var(--mute);text-anchor:middle;letter-spacing:.12em;text-transform:uppercase}
-.tc-area{fill:url(#none);fill:rgba(111,227,255,.16)}
-.tc-line{fill:none;stroke:var(--cyan);stroke-width:3;stroke-linejoin:round}
-.tc-beat{stroke:rgba(255,255,255,.45);stroke-width:1.5;stroke-dasharray:4 4}.tc-beat.big{stroke:var(--coral);stroke-width:2.5}
-.tc-bl{font:600 13px var(--body);fill:var(--soft)}.tc-bl.big{fill:var(--coral);font-size:14px}
-.tc-ax{font:12px var(--body);fill:var(--mute);text-anchor:middle}
-.tc-thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:6px}
-.tc-thumbs figure{margin:0}.tc-thumbs img{border-radius:6px;aspect-ratio:16/9;object-fit:cover;width:100%}
-.tc-thumbs figcaption{font-size:11px;color:var(--mute);text-align:center;margin-top:2px}
+.tc-svg{width:100%;height:100%}
+.tc-hit{fill:rgba(255,107,74,.08)}
+.tc-axis{stroke:rgba(255,255,255,.18);stroke-width:1.5}
+.tc-lin{fill:none;stroke:rgba(255,255,255,.22);stroke-width:2;stroke-dasharray:6 7}
+.tc-note{font:500 14px var(--body);fill:rgba(255,255,255,.38)}
+.tc-line{fill:none;stroke:var(--coral);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.tc-head{stroke:rgba(255,255,255,.25);stroke-width:1.5}
+.tc-dot{fill:#fff;stroke:var(--coral);stroke-width:4}
+.tc-ph{font:700 17px var(--body);fill:var(--soft);text-anchor:middle;letter-spacing:.12em;text-transform:uppercase}.tc-ph.hot{fill:var(--coral)}
+.tc-ez{font:14px var(--body);fill:var(--mute);text-anchor:middle}
+.tc-ax{font:13px var(--body);fill:var(--mute)}
+.sw-gap{display:inline-block;width:10px}
 .lens-info{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;padding:16px 6px 4px;align-items:start}
 .lens-rule{font-family:var(--head);font-size:21px;line-height:1.3;margin:0 0 10px}
 .lens-how{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
@@ -343,7 +344,6 @@ button{font:inherit;color:inherit}
   .sw-row{justify-content:flex-start}
   .lens-rule{font-size:18px}
   .sv-lab{font-size:24px}
-  .tc-thumbs{display:none}
   .tech{grid-template-columns:1fr}
   .reuse-row{grid-template-columns:1fr auto}
   .rr-fx{grid-column:1/-1;order:3}
@@ -358,4 +358,11 @@ button{font:inherit;color:inherit}
   .plan{grid-template-columns:1fr}
   .g-row{grid-template-columns:86px 1fr}
   .g-row>span{font-size:11px}
+}
+
+@media (max-width:680px){
+  .lens-stage[data-mode=chart] .lens-tag{display:none}
+  .tc-ez,.tc-note,.tc-ax{display:none}
+  .tc-ph{font-size:25px;letter-spacing:0}
+  .tc-line{stroke-width:8}.tc-dot{r:14}
 }
