@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="vfx.css?v=10">
+  <link rel="stylesheet" href="vfx.css?v=11">
 </head>
 <body>
 <canvas id="sparks" aria-hidden="true"></canvas>
@@ -22,6 +22,7 @@
   <a class="brand" href="../" aria-label="Back to portfolio"><span class="brand-mark">AN</span><span class="brand-name">Abderrahim Nabaoui</span></a>
   <nav class="nav-links">
     <a href="#arena">Arena</a>
+    <a href="#puzzle">Puzzle</a>
     <a href="#principles">Principles</a>
     <a href="#process">Process</a>
     <a class="btn btn-small" href="../#contact">Contact</a>
@@ -121,6 +122,39 @@
   </div>
 </section>
 
+<!-- PUZZLE STYLE STUDY -->
+<section class="section" id="puzzle">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Style study · minimal puzzle</p>
+      <h2>Same craft, opposite style: flat, calm, satisfying.</h2>
+      <p class="section-lead">A second set of effects in the clean, minimal look of puzzle games like <b>Two Dots</b>: flat shapes, a soft palette, crisp edges, no glow. A fresh Unity project, to show the effects can serve an existing art direction, not just mine.</p>
+    </div>
+    <div class="pz-stage">
+      <figure class="pz-card">
+        <div class="pz-phone"><video src="puzzle/chain.mp4" poster="puzzle/chain.webp" muted loop playsinline preload="none"></video></div>
+        <figcaption><b>Link &amp; pop</b><span>The line grows dot to dot and every linked dot punches with a ripple. On release: squash, a flash that hollows out, a ring, chips with drag, and each dot flies to its goal.</span></figcaption>
+      </figure>
+      <figure class="pz-card">
+        <div class="pz-phone"><video src="puzzle/loop.mp4" poster="puzzle/loop.webp" muted loop playsinline preload="none"></video></div>
+        <figcaption><b>Loop clear</b><span>Closing a loop locks the line, the frame pulses, a colour wash opens from the loop and every dot of that colour pops in a wave by distance.</span></figcaption>
+      </figure>
+      <figure class="pz-card">
+        <div class="pz-phone"><video src="puzzle/win.mp4" poster="puzzle/win.webp" muted loop playsinline preload="none"></video></div>
+        <figcaption><b>Level complete</b><span>The last goal fills, the board clears in a ripple, a badge pops in with a star, rings and a confetti fountain, then everything leaves.</span></figcaption>
+      </figure>
+    </div>
+    <ul class="pz-rules">
+      <li><b>Flat, no glow</b>Value and colour do the work. Nothing relies on bloom.</li>
+      <li><b>One shader, zero textures</b>Signed-distance shapes with screen-space anti-aliasing stay crisp at any size.</li>
+      <li><b>Appear and leave in the shader</b>Pops overshoot in, rings thin out, flashes hollow from the centre.</li>
+      <li><b>Snap in, ease out</b>Fast contact, short hold, uneven exit. Dots land with a small squash.</li>
+      <li><b>The game reacts</b>The frame pulses, the background washes and the goal bar fills.</li>
+    </ul>
+    <p class="ai-note">Original shapes, palette and timing; no assets from Two Dots or any other game. 8 particle systems, 1 shader, 0 textures, all built by code in Unity URP and recorded from the game camera at 60 fps.</p>
+  </div>
+</section>
+
 <!-- PRINCIPLES -->
 <section class="section section-alt" id="principles">
   <div class="wrap">
@@ -198,6 +232,6 @@
 
 <footer class="footer"><div class="wrap">© Abderrahim Nabaoui · Original effects, creatures and textures. No assets from other games.</div></footer>
 
-<script src="vfx.js?v=9"></script>
+<script src="vfx.js?v=10"></script>
 </body>
 </html>

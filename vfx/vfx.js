@@ -323,3 +323,14 @@
     requestAnimationFrame(loop);
   })(last);
 })();
+
+// Puzzle style study: play the phone clips only while they are on screen.
+(() => {
+  const vids = document.querySelectorAll('.pz-phone video');
+  if (!vids.length || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+  }), { threshold: .35 });
+  vids.forEach(v => io.observe(v));
+})();
