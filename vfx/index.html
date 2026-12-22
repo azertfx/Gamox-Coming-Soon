@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VFX · Abderrahim Nabaoui · Stylized real-time VFX for mobile</title>
-  <meta name="description" content="Stylized real-time VFX for a casual mobile creature-battle game: Unity Particle System, dissolve shaders, painted flipbooks, mobile budgets. Every effect captured from the game camera.">
+  <title>VFX · Abderrahim Nabaoui · Game feel &amp; VFX for casual mobile games</title>
+  <meta name="description" content="Game feel and VFX for casual and hybrid-casual mobile games: juicy feedback, rewards, UI VFX and transitions for puzzle games, plus stylized combat VFX. Unity, mobile-optimized.">
   <meta property="og:title" content="Stylized real-time VFX for mobile · Abderrahim Nabaoui">
   <meta property="og:description" content="Combat, ultimates, buffs and UI effects for a mobile creature battler. Unity Shuriken + dissolve shaders, built for phones.">
   <meta property="og:image" content="https://game.gamox.online/vfx/posters/og.jpg">
@@ -12,18 +12,20 @@
   <link rel="icon" href="../images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="vfx.css?v=11">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@300;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vfx.css?v=14">
 </head>
 <body>
 <canvas id="sparks" aria-hidden="true"></canvas>
 
 <header class="nav">
-  <a class="brand" href="../" aria-label="Back to portfolio"><span class="brand-mark">AN</span><span class="brand-name">Abderrahim Nabaoui</span></a>
+  <a class="brand" href="../" aria-label="Back to portfolio"><span class="brand-name"><b>Abderrahim</b> <span>Nabaoui</span></span></a>
   <nav class="nav-links">
-    <a href="#arena">Arena</a>
-    <a href="#puzzle">Puzzle</a>
-    <a href="#principles">Principles</a>
+    <a href="#casual">Casual</a>
+    <a href="#balance">Balance</a>
+    <a href="#draw-reveal">Draw Reveal</a>
+    <a href="#how">How it works</a>
+    <a href="#stylized">Stylized</a>
     <a href="#process">Process</a>
     <a class="btn btn-small" href="../#contact">Contact</a>
   </nav>
@@ -31,26 +33,186 @@
 
 <main>
 
-<!-- HERO -->
-<section class="hero">
-  <video class="hero-video" src="clips/reel.mp4" poster="posters/reel.webp" autoplay muted loop playsinline preload="auto"></video>
-  <div class="hero-shade"></div>
-  <div class="hero-inner wrap">
-    <p class="kicker">Real-time VFX · Unity · Mobile</p>
-    <h1>Effects that <em>read</em>, hit and <em>feel good</em>, on a phone.</h1>
-    <p class="lead">Stylized VFX for a casual creature battler. Every clip is captured from the game camera.</p>
-    <div class="hero-cta">
-      <a class="btn" href="#arena">Play the effects</a>
-      <a class="btn btn-ghost" href="#process">See the process</a>
+<!-- HERO: casual game feel first -->
+<section class="hc" id="top">
+  <div class="wrap hc-grid">
+    <div class="hc-copy">
+      <p class="kicker">Casual &amp; hybrid-casual · Unity · Mobile</p>
+      <h1>Game feel that makes every <em>tap</em> satisfying.</h1>
+      <p class="hc-lead">Juicy feedback, rewards and transitions for puzzle games. Stylized combat VFX below.</p>
+      <ul class="chips chips-lg"><li>Game feel</li><li>Juice</li><li>Readability</li><li>Reward loops</li><li>UI VFX</li><li>Mobile-optimized</li></ul>
+      <div class="hero-cta">
+        <a class="btn" href="#casual">See the games</a>
+        <a class="btn btn-ghost hc-ghost" href="#stylized">Stylized VFX</a>
+      </div>
     </div>
-    <ul class="stats" id="heroStats">
+    <div class="hc-phones">
+      <div class="pz-phone hc-p1"><video src="casual/block-combo.mp4" poster="casual/block-combo.webp" autoplay muted loop playsinline preload="auto"></video></div>
+      <div class="pz-phone hc-p2"><video src="casual/arrow-escape.mp4" poster="casual/arrow-escape.webp" autoplay muted loop playsinline preload="auto"></video></div>
+      <div class="pz-phone hc-p3"><video src="puzzle/loop.mp4" poster="puzzle/loop.webp" autoplay muted loop playsinline preload="auto"></video></div>
+    </div>
+  </div>
+  <ul class="wrap hc-stats">
+    <li><b>3</b><span>puzzle prototypes</span></li>
+    <li><b>1</b><span>shipped game, VFX pass</span></li>
+    <li><b>1</b><span>shader · 0 textures</span></li>
+    <li><b>20</b><span>stylized effects</span></li>
+  </ul>
+</section>
+
+<!-- CASUAL GAMES -->
+<section class="section cg" id="casual">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Casual puzzle · game feel</p>
+      <h2>Every action gets an answer.</h2>
+      <p class="section-lead">Three original puzzle prototypes, one flat style. Built in Unity, captured from the game camera.</p>
+    </div>
+    <article class="cg-row">
+      <div class="cg-meta">
+        <span class="cg-n">01</span>
+        <h3>Arrow Escape</h3>
+        <p>Tap to slide arrows off the board.</p>
+        <ul class="chips"><li>Anticipation</li><li>Squash &amp; stretch</li><li>Footprint trail</li><li>Power arrows</li><li>Coins → UI</li><li>Streak</li><li>Iris transition</li><li>Rewards</li></ul>
+      </div>
+      <div class="cg-shots">
+        <figure class="cg-shot"><div class="pz-phone"><video src="casual/arrow-escape.mp4" poster="casual/arrow-escape.webp" muted loop playsinline preload="none"></video></div><figcaption>Escape · streak</figcaption></figure>
+        <figure class="cg-shot"><div class="pz-phone"><video src="casual/arrow-blocked.mp4" poster="casual/arrow-blocked.webp" muted loop playsinline preload="none"></video></div><figcaption>Blocked · clear “no”</figcaption></figure>
+        <figure class="cg-shot"><div class="pz-phone"><video src="casual/arrow-complete.mp4" poster="casual/arrow-complete.webp" muted loop playsinline preload="none"></video></div><figcaption>Stars · coins · next level</figcaption></figure>
+      </div>
+    </article>
+    <article class="cg-row">
+      <div class="cg-meta">
+        <span class="cg-n">02</span>
+        <h3>Block Puzzle</h3>
+        <p>Drag pieces, clear rows and columns.</p>
+        <ul class="chips"><li>Lift &amp; snap</li><li>Board ripple</li><li>Line sweep</li><li>Hit-stop</li><li>Screen shake</li><li>Score count-up</li><li>Combo</li></ul>
+      </div>
+      <div class="cg-shots">
+        <figure class="cg-shot"><div class="pz-phone"><video src="casual/block-place.mp4" poster="casual/block-place.webp" muted loop playsinline preload="none"></video></div><figcaption>Drag · drop · ripple</figcaption></figure>
+        <figure class="cg-shot"><div class="pz-phone"><video src="casual/block-line.mp4" poster="casual/block-line.webp" muted loop playsinline preload="none"></video></div><figcaption>Line clear → meter</figcaption></figure>
+        <figure class="cg-shot"><div class="pz-phone"><video src="casual/block-combo.mp4" poster="casual/block-combo.webp" muted loop playsinline preload="none"></video></div><figcaption>Cross combo · x2</figcaption></figure>
+      </div>
+    </article>
+    <article class="cg-row">
+      <div class="cg-meta">
+        <span class="cg-n">03</span>
+        <h3>Dots</h3>
+        <p>Link same-colour dots, close loops.</p>
+        <ul class="chips"><li>Line grow</li><li>Pop &amp; ring</li><li>Collect to goal</li><li>Colour wash</li><li>Confetti</li></ul>
+      </div>
+      <div class="cg-shots">
+        <figure class="cg-shot"><div class="pz-phone"><video src="puzzle/chain.mp4" poster="puzzle/chain.webp" muted loop playsinline preload="none"></video></div><figcaption>Link &amp; pop</figcaption></figure>
+        <figure class="cg-shot"><div class="pz-phone"><video src="puzzle/loop.mp4" poster="puzzle/loop.webp" muted loop playsinline preload="none"></video></div><figcaption>Loop clear</figcaption></figure>
+        <figure class="cg-shot"><div class="pz-phone"><video src="puzzle/win.mp4" poster="puzzle/win.webp" muted loop playsinline preload="none"></video></div><figcaption>Level complete</figcaption></figure>
+      </div>
+    </article>
+    <p class="ai-note">Original games, shapes and palette. No assets from other games.</p>
+  </div>
+</section>
+
+<!-- SHIPPED GAME: DRAW REVEAL -->
+<section class="section section-alt jb" id="balance">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Juice, balanced</p>
+      <h2>Too little. Too much. Just right.</h2>
+      <p class="section-lead">Same tap, three passes. Feedback should reward the player, never hide the board.</p>
+    </div>
+    <div class="jb-grid sync" id="jbSync">
+      <figure class="jb-col bad"><div class="pz-phone"><video src="casual/juice-none.mp4" poster="casual/juice-none.webp" muted playsinline preload="none"></video></div>
+        <figcaption><span class="jb-tag">✕ No juice</span><b>Flat, silent</b><small>No anticipation · no reward · tap feels dead</small></figcaption></figure>
+      <figure class="jb-col bad"><div class="pz-phone"><video src="casual/juice-much.mp4" poster="casual/juice-much.webp" muted playsinline preload="none"></video></div>
+        <figcaption><span class="jb-tag">✕ Overkill</span><b>Noise everywhere</b><small>Shake · flashes · confetti on every tap · board unreadable</small></figcaption></figure>
+      <figure class="jb-col good"><div class="pz-phone"><video src="casual/juice-balanced.mp4" poster="casual/juice-balanced.webp" muted playsinline preload="none"></video></div>
+        <figcaption><span class="jb-tag">✓ Balanced</span><b>Clear, fast, rewarding</b><small>Strong on the hit · quiet in between · streak builds the reward</small></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section pw" id="powers">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Power-ups · room for big moments</p>
+      <h2>Each power has its own feel.</h2>
+      <p class="section-lead">Special arrows give the effects a reason to escalate.</p>
+    </div>
+    <div class="pw-grid">
+      <figure class="pw-col fire"><div class="pz-phone"><video src="casual/power-fire.mp4" poster="casual/power-fire.webp" muted loop playsinline preload="none"></video></div>
+        <figcaption><b>Fire arrow</b><small>Burns its lane, smashes every arrow</small><ul class="chips"><li>Embers</li><li>Hit-stop</li><li>Knock-off</li></ul></figcaption></figure>
+      <figure class="pw-col ghost"><div class="pz-phone"><video src="casual/power-ghost.mp4" poster="casual/power-ghost.webp" muted loop playsinline preload="none"></video></div>
+        <figcaption><b>Ghost arrow</b><small>Glides through, nobody moves</small><ul class="chips"><li>Afterimages</li><li>Phase flash</li><li>Soft glow</li></ul></figcaption></figure>
+      <figure class="pw-col bomb"><div class="pz-phone"><video src="casual/power-bomb.mp4" poster="casual/power-bomb.webp" muted loop playsinline preload="none"></video></div>
+        <figcaption><b>Bomb arrow</b><small>Slides in, swells, clears 3×3</small><ul class="chips"><li>Fuse sparks</li><li>Shockwave</li><li>Screen shake</li></ul></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section dr" id="draw-reveal">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Shipped game · VFX pass</p>
+      <h2>Draw Reveal: my game, juiced up.</h2>
+      <p class="section-lead">Same gameplay, same frames. A flat feedback layer added on top.</p>
+    </div>
+    <div class="dr-grid">
+      <div class="dr-pair sync" id="drPair">
+        <figure class="dr-side"><div class="pz-phone"><video src="casual/draw-before.mp4" poster="casual/draw-before.webp" muted loop playsinline preload="none"></video></div><figcaption>Before</figcaption></figure>
+        <figure class="dr-side dr-after"><div class="pz-phone"><video src="casual/draw-after.mp4" poster="casual/draw-after.webp" muted loop playsinline preload="none"></video></div><figcaption>After</figcaption></figure>
+      </div>
+      <ol class="dr-hooks">
+        <li><b>Align</b><span>Lock flash · disc shockwave · sparks</span></li>
+        <li><b>Trace</b><span>Colour-shifting comet on the pencil</span></li>
+        <li><b>Stroke done</b><span>Light sweep · orb flies to the progress bar</span></li>
+        <li><b>Reveal</b><span>Rainbow wave around the drawing · shockwave · stars</span></li>
+        <li class="dr-link"><a class="btn btn-small" href="https://play.google.com/store/apps/details?id=com.zazgames.drawreveal" target="_blank" rel="noopener">Google Play ↗</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section section-alt hw" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">How it works</p>
+      <h2>One tap, frame by frame.</h2>
+      <p class="section-lead">An arrow escape at 60 fps. Fast in, short hold, uneven exit.</p>
+    </div>
+    <ol class="film" id="film"></ol>
+    <div class="hw-grid">
+      <div class="pz-phone hw-slow"><video src="casual/arrow-slowmo.mp4" poster="casual/arrow-slowmo.webp" muted loop playsinline preload="none"></video><span class="hw-tag">¼ speed</span></div>
+      <div class="hw-side">
+        <h3>Four layers answer every action</h3>
+        <ul class="layers">
+          <li><i>◆</i><b>Object</b><span>squash, stretch, colour shift</span></li>
+          <li><i>▦</i><b>Board</b><span>ripple, sway, lane lights up</span></li>
+          <li><i>◎</i><b>Camera</b><span>shake, hit-stop, punch</span></li>
+          <li><i>★</i><b>UI</b><span>coins fly in, count-up, streak</span></li>
+        </ul>
+        <h3>Built for phones</h3>
+        <ul class="chips"><li>1 SDF shader</li><li>0 textures</li><li>Emit on demand</li><li>Pooled particle systems</li><li>No bloom needed</li><li>Shader-driven appear / leave</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STYLIZED -->
+<section class="section st-intro" id="stylized">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Stylized VFX · creature battler</p>
+      <h2>Effects that <em>read</em>, hit and <em>feel good</em>.</h2>
+      <p class="section-lead">Combat, ultimates and buffs. Unity Particle System, dissolve shaders, painted flipbooks.</p>
+    </div>
+    <div class="st-reel"><video src="clips/reel.mp4" poster="posters/reel.webp" muted loop playsinline preload="none"></video></div>
+    <ul class="stats st-stats" id="heroStats">
       <li><b>20</b><span>effects</span></li>
-      <li><b>6</b><span>VFX principles checked on every effect</span></li>
+      <li><b>6</b><span>VFX principles on every effect</span></li>
       <li><b>~13</b><span>avg peak draw calls</span></li>
-      <li><b>1</b><span>shared dissolve shader · URP + Built-in</span></li>
+      <li><b>1</b><span>shared dissolve shader</span></li>
     </ul>
   </div>
-  <a class="scroll-cue" href="#arena" aria-label="Scroll to the arena"><span></span></a>
 </section>
 
 <!-- ARENA -->
@@ -122,39 +284,6 @@
   </div>
 </section>
 
-<!-- PUZZLE STYLE STUDY -->
-<section class="section" id="puzzle">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="kicker">Style study · minimal puzzle</p>
-      <h2>Same craft, opposite style: flat, calm, satisfying.</h2>
-      <p class="section-lead">A second set of effects in the clean, minimal look of puzzle games like <b>Two Dots</b>: flat shapes, a soft palette, crisp edges, no glow. A fresh Unity project, to show the effects can serve an existing art direction, not just mine.</p>
-    </div>
-    <div class="pz-stage">
-      <figure class="pz-card">
-        <div class="pz-phone"><video src="puzzle/chain.mp4" poster="puzzle/chain.webp" muted loop playsinline preload="none"></video></div>
-        <figcaption><b>Link &amp; pop</b><span>The line grows dot to dot and every linked dot punches with a ripple. On release: squash, a flash that hollows out, a ring, chips with drag, and each dot flies to its goal.</span></figcaption>
-      </figure>
-      <figure class="pz-card">
-        <div class="pz-phone"><video src="puzzle/loop.mp4" poster="puzzle/loop.webp" muted loop playsinline preload="none"></video></div>
-        <figcaption><b>Loop clear</b><span>Closing a loop locks the line, the frame pulses, a colour wash opens from the loop and every dot of that colour pops in a wave by distance.</span></figcaption>
-      </figure>
-      <figure class="pz-card">
-        <div class="pz-phone"><video src="puzzle/win.mp4" poster="puzzle/win.webp" muted loop playsinline preload="none"></video></div>
-        <figcaption><b>Level complete</b><span>The last goal fills, the board clears in a ripple, a badge pops in with a star, rings and a confetti fountain, then everything leaves.</span></figcaption>
-      </figure>
-    </div>
-    <ul class="pz-rules">
-      <li><b>Flat, no glow</b>Value and colour do the work. Nothing relies on bloom.</li>
-      <li><b>One shader, zero textures</b>Signed-distance shapes with screen-space anti-aliasing stay crisp at any size.</li>
-      <li><b>Appear and leave in the shader</b>Pops overshoot in, rings thin out, flashes hollow from the centre.</li>
-      <li><b>Snap in, ease out</b>Fast contact, short hold, uneven exit. Dots land with a small squash.</li>
-      <li><b>The game reacts</b>The frame pulses, the background washes and the goal bar fills.</li>
-    </ul>
-    <p class="ai-note">Original shapes, palette and timing; no assets from Two Dots or any other game. 8 particle systems, 1 shader, 0 textures, all built by code in Unity URP and recorded from the game camera at 60 fps.</p>
-  </div>
-</section>
-
 <!-- PRINCIPLES -->
 <section class="section section-alt" id="principles">
   <div class="wrap">
@@ -219,7 +348,7 @@
 
 <section class="section cta">
   <div class="wrap">
-    <h2>Let's make something that feels great to hit.</h2>
+    <h2>Let's make every tap feel great.</h2>
     <div class="hero-cta center">
       <a class="btn" href="../#contact">Get in touch</a>
       <a class="btn btn-ghost" href="../CV/Abderrahim-Nabaoui.pdf" download>Download CV</a>
@@ -232,6 +361,6 @@
 
 <footer class="footer"><div class="wrap">© Abderrahim Nabaoui · Original effects, creatures and textures. No assets from other games.</div></footer>
 
-<script src="vfx.js?v=10"></script>
+<script src="vfx.js?v=13"></script>
 </body>
 </html>

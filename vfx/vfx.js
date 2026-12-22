@@ -326,7 +326,7 @@
 
 // Puzzle style study: play the phone clips only while they are on screen.
 (() => {
-  const vids = document.querySelectorAll('.pz-phone video');
+  const vids = [...document.querySelectorAll('.pz-phone video, .st-reel video')].filter(v => !v.closest('.sync'));
   if (!vids.length || !('IntersectionObserver' in window)) return;
   const io = new IntersectionObserver(es => es.forEach(e => {
     const v = e.target;
@@ -334,3 +334,27 @@
   }), { threshold: .35 });
   vids.forEach(v => io.observe(v));
 })();
+
+// How it works: one arrow escape at 60 fps, eight beats.
+(() => {
+  const film = document.getElementById('film');
+  if (!film) return;
+  const beats = [
+    ['0f', 'Tap', 'press squash'], ['5f', 'Anticipation', 'pull back'], ['12f', 'Launch', 'stretch'], ['20f', 'Footprints', 'light squares fade'],
+    ['26f', 'Colour shift', 'palette runs'], ['32f', 'Edge burst', 'ring · chips · +40'], ['46f', 'Coins pop', 'streak word'], ['80f', 'Coins → UI', 'counter punch']
+  ];
+  film.innerHTML = beats.map((b, i) => `<li><span class="f-n">${b[0]}</span><img src="casual/film-${i + 1}.webp" alt="${b[1]}" loading="lazy" width="360" height="480"><span class="f-t">${b[1]}<small>${b[2]}</small></span></li>`).join('');
+})();
+
+// Synced sets (Draw Reveal before/after, juice comparison): all start together, restart when the longest ends.
+document.querySelectorAll('.sync').forEach(set => {
+  if (!('IntersectionObserver' in window)) return;
+  const vs = [...set.querySelectorAll('video')];
+  vs.forEach(v => { v.loop = false; });
+  let done = 0;
+  const restart = () => { done = 0; vs.forEach(v => { v.currentTime = 0; v.play().catch(() => {}); }); };
+  vs.forEach(v => v.addEventListener('ended', () => { if (++done >= vs.length) restart(); }));
+  new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { vs.forEach(v => v.preload = 'auto'); restart(); } else vs.forEach(v => v.pause());
+  }), { threshold: .3 }).observe(set);
+});

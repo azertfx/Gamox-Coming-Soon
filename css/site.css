@@ -33,7 +33,7 @@ a{color:inherit}
 /* Nav */
 .nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px max(24px,calc((100% - var(--max))/2));background:rgba(13,14,18,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.05)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600}
-.brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--coral),var(--lilac));color:#140d0b;font-family:var(--head);font-weight:700;font-size:14px}
+.brand-name{font-family:var(--head);font-size:19px;letter-spacing:-.01em;white-space:nowrap}.brand-name b{font-weight:700}.brand-name span{font-weight:300;opacity:.85}
 .nav-links{display:flex;align-items:center;gap:26px}
 .nav-links a:not(.btn){text-decoration:none;color:var(--soft);font-size:15px;transition:color .2s}
 .nav-links a:not(.btn):hover{color:var(--text)}
@@ -193,7 +193,7 @@ body.locked{overflow:hidden}
 }
 @media (max-width:560px){
   .wrap{width:calc(100% - 32px)}
-  .brand-name{display:none}
+  .brand-name{font-size:16px}
   .pipeline{grid-template-columns:1fr}
   .gallery-thumbs{grid-template-columns:repeat(3,1fr)}
   .contact-grid{grid-template-columns:1fr}
@@ -205,7 +205,7 @@ body.locked{overflow:hidden}
 .vfx-home{padding:70px 0 40px}
 .vfx-banner{display:grid;grid-template-columns:1.35fr 1fr;gap:0;text-decoration:none;border-radius:24px;overflow:hidden;background:linear-gradient(135deg,#171a26,#11131b);border:1px solid rgba(111,227,255,.22);box-shadow:0 40px 90px -45px rgba(111,227,255,.55);transition:transform .3s,box-shadow .3s}
 .vfx-banner:hover{transform:translateY(-4px);box-shadow:0 50px 100px -40px rgba(198,179,255,.6)}
-.vfx-media{position:relative;min-height:300px;background:#000}
+.vfx-media{position:relative;aspect-ratio:16/9;align-self:center;background:#f3eee5}
 .vfx-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vfx-live{position:absolute;left:14px;top:14px;display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;background:rgba(10,12,20,.65);padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.14)}
 .vfx-live i{width:8px;height:8px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 10px #ff4d4d;animation:pulse 2s infinite}
