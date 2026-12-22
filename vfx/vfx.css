@@ -421,7 +421,8 @@ button{font:inherit;color:inherit}
 .cg-shot figcaption{margin-top:10px;text-align:center;font-weight:600;font-size:14px;color:#2e2a33}
 
 /* ---------- Draw Reveal before / after ---------- */
-.dr-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(20px,4vw,56px);align-items:center}
+.dr-solo{display:flex;justify-content:center}.dr-solo .pz-phone{width:100%;max-width:330px;border-color:#1b1d26;box-shadow:0 26px 70px -24px rgba(111,227,255,.45)}
+.dr-grid{display:grid;grid-template-columns:1fr 1fr;max-width:1000px;margin:0 auto;gap:clamp(20px,4vw,56px);align-items:center}
 .dr-pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,24px)}
 .dr-side{margin:0}
 .dr-side .pz-phone{border-color:#1b1d26}
